@@ -409,8 +409,8 @@
         "kind": { "type": "string", "enum": ["steal", "caught_stealing", "pickoff", "wild_pitch", "passed_ball", "balk", "placed", "other"] },
         "out": { "type": "boolean" }
       },
-      "allOf": [
-        {
+      "dependentSchemas": {
+        "kind": {
           "if": {
             "properties": { "kind": { "const": "placed" } },
             "required": ["kind"]
@@ -423,7 +423,7 @@
             }
           }
         }
-      ]
+      }
     },
 
     "InningEndPayload": {
@@ -446,8 +446,8 @@
       "type": "object",
       "description": "A machine/human conflict awaiting review. A `resolved` discrepancy must say how it was resolved; an `open` one may omit the resolution.",
       "required": ["targetSeq", "field", "status"],
-      "allOf": [
-        {
+      "dependentSchemas": {
+        "status": {
           "if": {
             "properties": { "status": { "const": "resolved" } },
             "required": ["status"]
@@ -457,7 +457,7 @@
             "properties": { "resolution": true }
           }
         }
-      ],
+      },
       "properties": {
         "targetSeq": { "type": "integer", "minimum": 0 },
         "field": { "type": "string", "minLength": 1, "maxLength": 120 },

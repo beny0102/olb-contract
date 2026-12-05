@@ -515,8 +515,8 @@
         "field",
         "status"
       ],
-      "allOf": [
-        {
+      "dependentSchemas": {
+        "status": {
           "if": {
             "properties": {
               "status": {
@@ -536,7 +536,7 @@
             }
           }
         }
-      ],
+      },
       "properties": {
         "targetSeq": {
           "type": "integer",
@@ -1021,8 +1021,8 @@
           "type": "boolean"
         }
       },
-      "allOf": [
-        {
+      "dependentSchemas": {
+        "kind": {
           "if": {
             "properties": {
               "kind": {
@@ -1051,7 +1051,7 @@
             }
           }
         }
-      ]
+      }
     },
     "SubstitutionPayload": {
       "type": "object",

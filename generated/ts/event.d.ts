@@ -78,14 +78,6 @@ export type RunnerEvent = Envelope & {
   payload: RunnerPayload;
   [k: string]: unknown;
 };
-export type RunnerPayload = {
-  player: Uuid;
-  from: "1" | "2" | "3" | "bench";
-  to: "1" | "2" | "3" | "H";
-  kind: "steal" | "caught_stealing" | "pickoff" | "wild_pitch" | "passed_ball" | "balk" | "placed" | "other";
-  out: boolean;
-  [k: string]: unknown;
-};
 export type InningEndEvent = Envelope & {
   type: "inning.end";
   payload: InningEndPayload;
@@ -95,18 +87,6 @@ export type HalfInning = "top" | "bottom";
 export type DiscrepancyEvent = Envelope & {
   type: "discrepancy";
   payload: DiscrepancyPayload;
-  [k: string]: unknown;
-};
-/**
- * A machine/human conflict awaiting review. A `resolved` discrepancy must say how it was resolved; an `open` one may omit the resolution.
- */
-export type DiscrepancyPayload = {
-  targetSeq: number;
-  field: string;
-  humanValue?: unknown;
-  machineValue?: unknown;
-  status: "open" | "resolved";
-  resolution?: string;
   [k: string]: unknown;
 };
 export type AmendmentEvent = Envelope & {
@@ -1013,6 +993,14 @@ export interface BallInPlayPayload {
   raw?: string;
   [k: string]: unknown;
 }
+export interface RunnerPayload {
+  player: Uuid;
+  from: "1" | "2" | "3" | "bench";
+  to: "1" | "2" | "3" | "H";
+  kind: "steal" | "caught_stealing" | "pickoff" | "wild_pitch" | "passed_ball" | "balk" | "placed" | "other";
+  out: boolean;
+  [k: string]: unknown;
+}
 export interface InningEndPayload {
   inning: number;
   half: HalfInning;
@@ -1021,6 +1009,18 @@ export interface InningEndPayload {
    * Outs recorded in the half at retirement, including the third out. Live `gameState.outs` is capped at 2; only this event advances the half.
    */
   outs: number;
+  [k: string]: unknown;
+}
+/**
+ * A machine/human conflict awaiting review. A `resolved` discrepancy must say how it was resolved; an `open` one may omit the resolution.
+ */
+export interface DiscrepancyPayload {
+  targetSeq: number;
+  field: string;
+  humanValue?: unknown;
+  machineValue?: unknown;
+  status: "open" | "resolved";
+  resolution?: string;
   [k: string]: unknown;
 }
 /**
