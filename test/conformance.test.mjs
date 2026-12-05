@@ -4,6 +4,7 @@ import path from "node:path";
 import { test } from "node:test";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
+import * as contract from "../src/index.mjs";
 import {
   CONTRACT_VERSION,
   KNOWN_EVENT_TYPES,
@@ -67,6 +68,17 @@ test("package and runtime versions agree", () => {
   assert.equal(CONTRACT_VERSION, pkg.version);
   assert.equal(SCHEMA_VERSION, "1");
   assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+});
+
+test("hand-written declarations cover every runtime export", () => {
+  const declarations = fs.readFileSync(path.join(ROOT, "src/index.d.ts"), "utf8");
+  for (const name of Object.keys(contract)) {
+    assert.match(
+      declarations,
+      new RegExp(`export declare (?:const|function|class) ${name}\\b`),
+      `${name} is exported at runtime but missing from src/index.d.ts`,
+    );
+  }
 });
 
 test("event fixtures use unique ids and per-game seqs", () => {

@@ -27,7 +27,7 @@ dependencies = [
 [project.optional-dependencies]
 dev = [
   "pytest>=8.0",
-  "datamodel-code-generator>=0.30",
+  "datamodel-code-generator==0.108.0",
 ]
 
 [project.urls]
