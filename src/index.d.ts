@@ -12,7 +12,7 @@ export interface ValidationResult {
   errors?: string;
 }
 
-export declare const CONTRACT_VERSION: "0.3.0";
+export declare const CONTRACT_VERSION: "0.4.0";
 export declare const SCHEMA_VERSION: "1";
 /** Media type of the live game stream (one JSON frame per `data:` line). */
 export declare const REALTIME_MEDIA_TYPE: "text/event-stream";

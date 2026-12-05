@@ -22,6 +22,8 @@ const DIST_DIR = path.join(ROOT, "dist", "schema");
 const TS_DIR = path.join(ROOT, "generated", "ts");
 const PY_DIR = path.join(ROOT, "generated", "python", "olb_contract");
 const PY_SCHEMA_DIR = path.join(PY_DIR, "schemas");
+const DOMAIN_DIR = path.join(ROOT, "dist", "domain");
+const TSC = path.join(ROOT, "node_modules", ".bin", "tsc");
 
 const ROOTS = [
   { name: "event", id: "urn:olb:v1:event", language: "both" },
@@ -141,7 +143,13 @@ async function main() {
   await write(path.join(DIST_DIR, "common.schema.json"), json(bundleOnly));
   await write(path.join(PY_SCHEMA_DIR, "common.schema.json"), json(bundleOnly));
 
+  // The shared domain is plain TypeScript (no Node or DOM APIs), compiled to
+  // ESM plus declarations so NestJS and Next.js consume the same code.
+  await fs.rm(DOMAIN_DIR, { recursive: true, force: true });
+  await execFileP(TSC, ["-p", path.join(ROOT, "domain", "tsconfig.json")]);
+
   console.log(`built ${ROOTS.length} schemas into dist/, generated/ts/, generated/python/`);
+  console.log("built the shared domain into dist/domain/");
 }
 
 function pythonIndex() {
@@ -177,7 +185,7 @@ __all__ = [
 ]
 
 # Version of the package. Mirrors pyproject.toml; a test keeps the two in sync.
-CONTRACT_VERSION = "0.3.0"
+CONTRACT_VERSION = "0.4.0"
 # Version of the wire schema family. Part of every media type.
 SCHEMA_VERSION = "1"
 
