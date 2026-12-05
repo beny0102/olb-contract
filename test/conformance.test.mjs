@@ -5,9 +5,11 @@ import { test } from "node:test";
 import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import {
+  CONTRACT_VERSION,
   KNOWN_EVENT_TYPES,
   PRIVATE_FIELDS,
   REALTIME_MEDIA_TYPE,
+  SCHEMA_VERSION,
   UnknownEventTypeError,
   isKnownEventType,
   parseAnyEvent,
@@ -59,6 +61,13 @@ for (const { file, schema } of manifest.forward) {
     assert.ok(validate(document), JSON.stringify(validate.errors, null, 2));
   });
 }
+
+test("package and runtime versions agree", () => {
+  const pkg = readJson("package.json");
+  assert.equal(CONTRACT_VERSION, pkg.version);
+  assert.equal(SCHEMA_VERSION, "1");
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+});
 
 test("event fixtures use unique ids and per-game seqs", () => {
   const events = [...manifest.valid, ...manifest.forward]

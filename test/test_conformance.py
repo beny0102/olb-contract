@@ -1,12 +1,15 @@
 import json
 import pathlib
+import tomllib
 
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
 
 from olb_contract import (
+    CONTRACT_VERSION,
     KNOWN_EVENT_TYPES,
     PRIVATE_FIELDS,
+    SCHEMA_VERSION,
     UnknownEventTypeError,
     is_known_event_type,
     load_schema,
@@ -46,6 +49,12 @@ def test_rejects_invalid_fixture(entry):
 def test_accepts_forward_compatible_fixture(entry):
     document = read(f"fixtures/forward/{entry['file']}")
     assert not list(VALIDATORS[entry["schema"]].iter_errors(document))
+
+
+def test_package_and_runtime_versions_agree():
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]
+    assert CONTRACT_VERSION == project["version"]
+    assert SCHEMA_VERSION == "1"
 
 
 def test_event_fixtures_use_unique_ids_and_per_game_seqs():

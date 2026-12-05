@@ -177,7 +177,7 @@ __all__ = [
 ]
 
 # Version of the package. Mirrors pyproject.toml; a test keeps the two in sync.
-CONTRACT_VERSION = "0.2.0"
+CONTRACT_VERSION = "0.3.0"
 # Version of the wire schema family. Part of every media type.
 SCHEMA_VERSION = "1"
 

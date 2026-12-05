@@ -5,7 +5,7 @@ import realtimeSchema from "../dist/schema/realtime.schema.json" with { type: "j
 import trackSchema from "../dist/schema/track.schema.json" with { type: "json" };
 
 /** Version of the package. Mirrors package.json; a test keeps the two in sync. */
-export const CONTRACT_VERSION = "0.2.0";
+export const CONTRACT_VERSION = "0.3.0";
 /** Version of the wire schema family. Part of every media type. */
 export const SCHEMA_VERSION = "1";
 /** Media type of the live game stream (one JSON frame per `data:` line). */

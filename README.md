@@ -4,7 +4,7 @@
 
 Every component of the platform — scorekeeper app, league API, vision worker, simulator, viewer — speaks this schema and nothing else. It is the only compatibility surface in the project, which is why it is versioned, published and tested on its own.
 
-> Status: `0.2.0`, alpha. The shapes are stable enough to build against; field-level details may still change before `1.0.0`.
+> Status: `0.3.0`, alpha. The shapes are stable enough to build against; field-level details may still change before `1.0.0`.
 
 ## What is in the box
 
@@ -267,6 +267,13 @@ If your scorer, tracker or viewer passes the same fixtures, it is compatible wit
 
 - Semantic versioning of the package; the **major version is part of the media type** (`olb.event/1`).
 - Within a major: additive only. New optional fields, new event types.
+- While the package is `0.x`, a minor release may **correct a surface that was
+  specified but never implemented** by any consumer. The correction is called
+  out in the CHANGELOG with the replacement. `0.3.0` did this for the realtime
+  schema: the unused WebSocket envelope became the SSE frames the API emits.
+  This exception ends at `1.0.0`.
+- The event media type stays `olb.event/1` across every additive `0.x` release;
+  only a new major changes it.
 - Deprecation: at least two minor releases of notice and a migration note.
 - Breaking changes: new major, written migration path, no silent coercion.
 - A consumer that does not recognise an event type logs it and skips it. That behaviour is tested with a "future payload" fixture, not assumed.
