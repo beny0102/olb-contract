@@ -8,6 +8,8 @@ import trackSchema from "../dist/schema/track.schema.json" with { type: "json" }
 export const CONTRACT_VERSION = "0.2.0";
 /** Version of the wire schema family. Part of every media type. */
 export const SCHEMA_VERSION = "1";
+/** Media type of the live game stream (one JSON frame per `data:` line). */
+export const REALTIME_MEDIA_TYPE = "text/event-stream";
 
 const ajv = new Ajv2020({ allErrors: true, strict: true });
 addFormats(ajv);
@@ -117,7 +119,7 @@ export function isRealtimeMessage(value) {
 export function parseRealtimeMessage(value) {
   if (!validators.realtime(value)) {
     throw new Error(
-      `invalid realtime frame (text/event-stream, olb.event/1 state): ${describe(validators.realtime.errors)}`,
+      `invalid ${REALTIME_MEDIA_TYPE} frame: ${describe(validators.realtime.errors)}`,
     );
   }
   return value;

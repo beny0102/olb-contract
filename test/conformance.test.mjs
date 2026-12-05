@@ -6,10 +6,12 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import {
   KNOWN_EVENT_TYPES,
+  REALTIME_MEDIA_TYPE,
   UnknownEventTypeError,
   isKnownEventType,
   parseAnyEvent,
   parseEvent,
+  parseRealtimeMessage,
   validate,
 } from "../src/index.mjs";
 
@@ -107,4 +109,17 @@ test("an unknown type with an invalid name is rejected", () => {
   const document = readJson("fixtures/forward/event-unknown-type.json");
   document.type = "Statcast Measurement";
   assert.equal(validators.event(document), false);
+});
+
+test("the live stream is the SSE snapshot, state and heartbeat frames", () => {
+  assert.equal(REALTIME_MEDIA_TYPE, "text/event-stream");
+  for (const file of ["realtime-snapshot.json", "realtime-state.json", "realtime-heartbeat.json"]) {
+    const frame = readJson(`fixtures/valid/${file}`);
+    assert.deepEqual(parseRealtimeMessage(frame), frame);
+  }
+});
+
+test("a realtime error names the media type", () => {
+  const frame = readJson("fixtures/invalid/realtime-unknown-type.json");
+  assert.throws(() => parseRealtimeMessage(frame), /text\/event-stream/);
 });

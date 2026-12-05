@@ -14,6 +14,8 @@ export interface ValidationResult {
 
 export declare const CONTRACT_VERSION: string;
 export declare const SCHEMA_VERSION: "1";
+/** Media type of the live game stream (one JSON frame per `data:` line). */
+export declare const REALTIME_MEDIA_TYPE: "text/event-stream";
 
 export declare const KNOWN_EVENT_TYPES: readonly KnownEventType[];
 export declare function isKnownEventType(type: unknown): type is KnownEventType;

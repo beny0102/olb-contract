@@ -7,199 +7,9 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Any, Literal
+from typing import Literal
 
-from pydantic import AwareDatetime, BaseModel, Field, RootModel
-
-
-class Reason(StrEnum):
-    """
-    Sent before the server closes a connection. A slow client is dropped rather than buffered unboundedly.
-    """
-
-    backpressure = 'backpressure'
-    server_shutdown = 'server_shutdown'
-    game_finished = 'game_finished'
-    slow_client = 'slow_client'
-    error = 'error'
-
-
-class ByeMessage(BaseModel):
-    type: Literal['bye']
-    reason: Reason = Field(
-        ...,
-        description='Sent before the server closes a connection. A slow client is dropped rather than buffered unboundedly.',
-    )
-
-
-class Reason1(StrEnum):
-    data_entry = 'data_entry'
-    rule_misapplication = 'rule_misapplication'
-    official_scoring = 'official_scoring'
-    video_review = 'video_review'
-    other = 'other'
-
-
-class EventAmendmentPayload(BaseModel):
-    targetSeq: int = Field(..., ge=0)
-    reason: Reason1
-    note: str | None = Field(None, max_length=1000)
-    replacement: Any | None = None
-
-
-class Role(StrEnum):
-    assist = 'assist'
-    putout = 'putout'
-    error = 'error'
-
-
-class From(StrEnum):
-    field_1 = '1'
-    field_2 = '2'
-    field_3 = '3'
-    B = 'B'
-
-
-class To(StrEnum):
-    field_1 = '1'
-    field_2 = '2'
-    field_3 = '3'
-    B = 'B'
-    H = 'H'
-
-
-class On(StrEnum):
-    hit = 'hit'
-    error = 'error'
-    walk = 'walk'
-    sacrifice = 'sacrifice'
-    steal = 'steal'
-    wild_pitch = 'wild_pitch'
-    passed_ball = 'passed_ball'
-    balk = 'balk'
-    other = 'other'
-
-
-class Status(StrEnum):
-    open = 'open'
-    resolved = 'resolved'
-
-
-class EventDiscrepancyPayload(BaseModel):
-    targetSeq: int = Field(..., ge=0)
-    field: str = Field(..., max_length=120, min_length=1)
-    humanValue: Any | None = None
-    machineValue: Any | None = None
-    status: Status
-    resolution: str | None = Field(None, max_length=500)
-
-
-class Role1(StrEnum):
-    player = 'player'
-    coach = 'coach'
-    manager = 'manager'
-    umpire = 'umpire'
-    other = 'other'
-
-
-class Reason2(StrEnum):
-    completed = 'completed'
-    shortened = 'shortened'
-    forfeit = 'forfeit'
-    suspended = 'suspended'
-    rain = 'rain'
-    darkness = 'darkness'
-    other = 'other'
-
-
-class FieldCondition(StrEnum):
-    dry = 'dry'
-    wet = 'wet'
-    unknown = 'unknown'
-
-
-class Role2(StrEnum):
-    plate = 'plate'
-    first = 'first'
-    second = 'second'
-    third = 'third'
-    left = 'left'
-    right = 'right'
-
-
-class Umpire(BaseModel):
-    name: str = Field(..., max_length=120)
-    role: Role2 | None = None
-
-
-class Kind(StrEnum):
-    catcher = 'catcher'
-    obstruction = 'obstruction'
-    other = 'other'
-
-
-class Tag(RootModel[str]):
-    root: str = Field(..., max_length=40)
-
-
-class EventNotePayload(BaseModel):
-    text: str = Field(..., max_length=4000, min_length=1)
-    tags: list[Tag] | None = Field(None, max_length=10)
-
-
-class Call(StrEnum):
-    """
-    Retrosheet pitch-sequence subset: ball, called strike, swinging strike, foul, foul tip, in play, pitchout, swinging on pitchout, hit by pitch, intentional ball.
-    """
-
-    B = 'B'
-    C = 'C'
-    S = 'S'
-    F = 'F'
-    T = 'T'
-    X = 'X'
-    P = 'P'
-    Q = 'Q'
-    H = 'H'
-    I = 'I'
-
-
-class From1(StrEnum):
-    field_1 = '1'
-    field_2 = '2'
-    field_3 = '3'
-    bench = 'bench'
-
-
-class To1(StrEnum):
-    field_1 = '1'
-    field_2 = '2'
-    field_3 = '3'
-    H = 'H'
-
-
-class Kind1(StrEnum):
-    steal = 'steal'
-    caught_stealing = 'caught_stealing'
-    pickoff = 'pickoff'
-    wild_pitch = 'wild_pitch'
-    passed_ball = 'passed_ball'
-    balk = 'balk'
-    placed = 'placed'
-    other = 'other'
-
-
-class Reason3(StrEnum):
-    injury = 'injury'
-    tactical = 'tactical'
-    pitch_count = 'pitch_count'
-    courtesy = 'courtesy'
-    reentry = 'reentry'
-    other = 'other'
-
-
-class PingMessage(BaseModel):
-    type: Literal['ping']
+from pydantic import BaseModel, Field, RootModel
 
 
 class InningLimit(RootModel[int]):
@@ -222,30 +32,6 @@ class RulesProfile(BaseModel):
     courtesyRunner: bool | None = None
     pitchLimit: PitchLimit | None = None
     extraInningsPlacedRunner: bool | None = None
-
-
-class Kind2(StrEnum):
-    user = 'user'
-    service = 'service'
-    system = 'system'
-
-
-class Actor(BaseModel):
-    """
-    Who or what produced an event.
-    """
-
-    kind: Kind2
-    id: str = Field(..., max_length=128, min_length=1)
-
-
-class Confidence(RootModel[float]):
-    root: float = Field(
-        ...,
-        description="Producer's confidence. Human assertions are 1. Estimated or measured values are lower.",
-        ge=0.0,
-        le=1.0,
-    )
 
 
 class Count(BaseModel):
@@ -276,7 +62,7 @@ class FieldingPosition(StrEnum):
     PR = 'PR'
 
 
-class Status1(StrEnum):
+class Status(StrEnum):
     scheduled = 'scheduled'
     live = 'live'
     final = 'final'
@@ -298,27 +84,9 @@ class Score(BaseModel):
     away: int = Field(..., ge=0)
 
 
-class Source(StrEnum):
-    """
-    Where the data came from. Drives the authority rules in the whitepaper (7.2).
-    """
-
-    human = 'human'
-    sim = 'sim'
-    vision = 'vision'
-    import_ = 'import'
-
-
 class TeamSide(StrEnum):
     home = 'home'
     away = 'away'
-
-
-class Timestamp(RootModel[AwareDatetime]):
-    root: AwareDatetime = Field(
-        ...,
-        description='RFC 3339 timestamp with an explicit offset. UTC (Z) is preferred.',
-    )
 
 
 class Uuid(RootModel[str]):
@@ -329,182 +97,20 @@ class Uuid(RootModel[str]):
     )
 
 
-class Fielder(BaseModel):
-    player: Uuid
-    position: FieldingPosition | None = None
-    role: Role
-
-
-class RunnersAdvancedItem(BaseModel):
-    player: Uuid
-    from_: From = Field(..., alias='from')
-    to: To
-    on: On | None = None
-
-
-class EventBallInPlayPayload(BaseModel):
-    batter: Uuid
-    code: str = Field(
-        ...,
-        description='Retrosheet-style event code with modifiers, e.g. S8, D7/L, HR/F, E5/G, FC6.',
-        max_length=64,
-        pattern='^[A-Za-z0-9()/.,+\\-*#!? ]+$',
-    )
-    description: str | None = Field(None, max_length=500)
-    fielders: list[Fielder] | None = Field(None, max_length=9)
-    runsBattedIn: int = Field(..., ge=0, le=4)
-    runnersAdvanced: list[RunnersAdvancedItem] | None = Field(None, max_length=4)
-    trackRef: Uuid | None = None
-    raw: str | None = Field(
-        None,
-        description='Verbatim input as received, retained so a parser bug is recoverable without re-watching video.',
-        max_length=200,
-    )
-
-
-class EventEjectionPayload(BaseModel):
+class HeartbeatMessage(BaseModel):
     """
-    Removes a person from the game. Audit only; the fold does not change state.
+    Keeps proxies and idle connections alive without inventing game state. It repeats the last delivered cursor and never changes the rendered board.
     """
 
-    person: Uuid
-    role: Role1
-    reason: str = Field(..., max_length=500, min_length=1)
-
-
-class EventEnvelope(BaseModel):
-    """
-    Fields present on every event, regardless of type.
-    """
-
-    contract: Literal['olb.event/1']
-    id: Uuid
+    type: Literal['heartbeat']
     gameId: Uuid
-    seq: int = Field(
-        ...,
-        description='Dense, gap-free, assigned by the single writer holding the game lock.',
-        ge=0,
-    )
-    occurredAt: Timestamp
-    recordedAt: Timestamp
-    source: Source
-    confidence: Confidence | None = None
-    actor: Actor
-    revisionOf: Uuid | None = Field(
-        None,
-        description='Set when this event corrects an earlier one. The original is never mutated.',
-    )
-
-
-class EventGameEndPayload(BaseModel):
-    reason: Reason2
-    finalScore: Score
-
-
-class EventGameResumePayload(BaseModel):
-    at: Timestamp | None = None
-
-
-class EventGameStartPayload(BaseModel):
-    venue: str | None = Field(None, max_length=200)
-    fieldCondition: FieldCondition | None = None
-    umpires: list[Umpire] | None = Field(None, max_length=6)
-    startedAt: Timestamp | None = None
-    rules: RulesProfile | None = None
-
-
-class EventGameSuspendPayload(BaseModel):
-    reason: str = Field(..., max_length=500, min_length=1)
-    at: Timestamp | None = None
-
-
-class EventInningEndPayload(BaseModel):
-    inning: int = Field(..., ge=1)
-    half: HalfInning
-    runsScored: int = Field(..., ge=0)
-    outs: int = Field(..., ge=1, le=3)
-
-
-class EventInterferencePayload(BaseModel):
-    """
-    Batter interference that awards first base and advances forced runners.
-    """
-
-    batter: Uuid
-    kind: Kind
-    fielder: Uuid | None = None
-    description: str | None = Field(None, max_length=500)
+    seq: int = Field(..., ge=0)
+    lastSeq: int = Field(..., ge=0)
 
 
 class BattingOrderItem(BaseModel):
     player: Uuid
     position: FieldingPosition
-
-
-class EventLineupSetPayload(BaseModel):
-    team: TeamSide
-    battingOrder: list[BattingOrderItem] = Field(..., max_length=12, min_length=9)
-    pitcher: Uuid | None = None
-    dh: bool | None = Field(
-        None, description='True when the side bats with a designated hitter.'
-    )
-
-
-class EventPitchPayload(BaseModel):
-    pitchNo: int = Field(..., ge=1)
-    batter: Uuid
-    pitcher: Uuid
-    count: Count
-    call: Call = Field(
-        ...,
-        description='Retrosheet pitch-sequence subset: ball, called strike, swinging strike, foul, foul tip, in play, pitchout, swinging on pitchout, hit by pitch, intentional ball.',
-    )
-    pitchType: str | None = Field(
-        None,
-        description='Free-form pitch classification (FF, SL, CU, CH...). Stored verbatim; no vocabulary is enforced in v1.',
-        max_length=8,
-    )
-    trackRef: Uuid | None = None
-
-
-class EventRunnerPayload(BaseModel):
-    player: Uuid
-    from_: From1 = Field(..., alias='from')
-    to: To1
-    kind: Kind1
-    out: bool
-
-
-class EventSubstitutionPayload(BaseModel):
-    team: TeamSide
-    playerIn: Uuid
-    playerOut: Uuid
-    position: FieldingPosition
-    battingSlot: int = Field(..., ge=1, le=12)
-    reason: Reason3 | None = None
-    reentry: bool | None = Field(
-        None,
-        description='Marks a re-entry into the same batting slot. Complements reason `reentry`.',
-    )
-
-
-class UnknownEvent(EventEnvelope):
-    """
-    An event whose `type` this version does not know. The envelope is still validated and the payload must be an object, but no payload field is interpreted. Consumers must skip it when folding state, log it, and keep it in the log. This is how a later minor version adds event types without breaking an older reader.
-    """
-
-    type: str = Field(
-        ...,
-        description='Lowercase dot-separated event name. Known types are excluded so that they are never validated as opaque events.',
-        max_length=64,
-        pattern='^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$',
-    )
-    payload: dict[str, Any]
-
-
-class HeartbeatMessage(BaseModel):
-    type: Literal['heartbeat']
-    serverTime: Timestamp
 
 
 class LineupState(BaseModel):
@@ -515,16 +121,6 @@ class LineupState(BaseModel):
     battingOrder: list[BattingOrderItem]
     pitcher: Uuid | None = None
     dh: bool | None = None
-
-
-class SubscribeMessage(BaseModel):
-    type: Literal['subscribe']
-    gameId: Uuid
-    fromSeq: int | None = Field(
-        None,
-        description='Resume point. If the sequence has been evicted from the ring buffer, the server answers with a snapshot instead.',
-        ge=0,
-    )
 
 
 class Bases(BaseModel):
@@ -551,7 +147,7 @@ class GameState(BaseModel):
     Derived game state, as sent in a realtime snapshot. This is a projection of the event log, never an input.
     """
 
-    status: Status1
+    status: Status
     inning: int = Field(..., ge=1)
     half: HalfInning
     outs: int = Field(..., ge=0, le=2)
@@ -575,218 +171,33 @@ class GameState(BaseModel):
     rules: RulesProfile | None = None
 
 
-class GameStartEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['game.start']
-    payload: EventGameStartPayload
-
-
-class GameEndEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['game.end']
-    payload: EventGameEndPayload
-
-
-class LineupSetEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['lineup.set']
-    payload: EventLineupSetPayload
-
-
-class SubstitutionEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['substitution']
-    payload: EventSubstitutionPayload
-
-
-class PitchEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['pitch']
-    payload: EventPitchPayload
-
-
-class BallInPlayEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['ball_in_play']
-    payload: EventBallInPlayPayload
-
-
-class RunnerEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['runner']
-    payload: EventRunnerPayload
-
-
-class InningEndEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['inning.end']
-    payload: EventInningEndPayload
-
-
-class DiscrepancyEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['discrepancy']
-    payload: EventDiscrepancyPayload
-
-
-class AmendmentEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['amendment']
-    payload: EventAmendmentPayload
-
-
-class NoteEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['note']
-    payload: EventNotePayload
-
-
-class InterferenceEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['interference']
-    payload: EventInterferencePayload
-
-
-class EjectionEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['ejection']
-    payload: EventEjectionPayload
-
-
-class GameSuspendEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['game.suspend']
-    payload: EventGameSuspendPayload
-
-
-class GameResumeEvent(EventEnvelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['game.resume']
-    payload: EventGameResumePayload
-
-
-class Event(
-    RootModel[
-        GameStartEvent
-        | GameEndEvent
-        | LineupSetEvent
-        | SubstitutionEvent
-        | PitchEvent
-        | BallInPlayEvent
-        | RunnerEvent
-        | InningEndEvent
-        | DiscrepancyEvent
-        | AmendmentEvent
-        | NoteEvent
-        | InterferenceEvent
-        | EjectionEvent
-        | GameSuspendEvent
-        | GameResumeEvent
-        | UnknownEvent
-    ]
-):
-    root: (
-        GameStartEvent
-        | GameEndEvent
-        | LineupSetEvent
-        | SubstitutionEvent
-        | PitchEvent
-        | BallInPlayEvent
-        | RunnerEvent
-        | InningEndEvent
-        | DiscrepancyEvent
-        | AmendmentEvent
-        | NoteEvent
-        | InterferenceEvent
-        | EjectionEvent
-        | GameSuspendEvent
-        | GameResumeEvent
-        | UnknownEvent
-    ) = Field(
-        ...,
-        description="One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.",
-        title='Event',
-    )
-
-
-class EventMessage(BaseModel):
-    type: Literal['event']
-    gameId: Uuid
-    seq: int = Field(..., ge=0)
-    event: Event
-
-
 class SnapshotMessage(BaseModel):
+    """
+    The first frame on a stream. `state` is the folded game state at `lastSeq`; `seq` repeats the same cursor for clients that only read one of the two fields.
+    """
+
     type: Literal['snapshot']
     gameId: Uuid
     seq: int = Field(..., ge=0)
+    lastSeq: int = Field(..., ge=0)
     state: GameState
 
 
-class RealtimeMessage(
-    RootModel[
-        SubscribeMessage
-        | PingMessage
-        | SnapshotMessage
-        | EventMessage
-        | HeartbeatMessage
-        | ByeMessage
-    ]
-):
-    root: (
-        SubscribeMessage
-        | PingMessage
-        | SnapshotMessage
-        | EventMessage
-        | HeartbeatMessage
-        | ByeMessage
-    ) = Field(
+class StateMessage(BaseModel):
+    """
+    A state advance after an append. `lastSeq` equals `state.lastSeq`; clients apply it only when it is greater than the cursor they already rendered.
+    """
+
+    type: Literal['state']
+    gameId: Uuid
+    seq: int = Field(..., ge=0)
+    lastSeq: int = Field(..., ge=0)
+    state: GameState
+
+
+class RealtimeMessage(RootModel[SnapshotMessage | StateMessage | HeartbeatMessage]):
+    root: SnapshotMessage | StateMessage | HeartbeatMessage = Field(
         ...,
-        description='The WebSocket envelope. Clients and servers both use it; direction is implied by message type. Every subscriber receives a snapshot before any delta.',
+        description='One server-to-client frame of the live game stream, sent as Server-Sent Events (text/event-stream). Each `data:` line carries exactly one JSON object that matches this schema; SSE comments and retry hints are transport details, not frames. The server sends one `snapshot` on connect, a `state` frame after every append that advances `lastSeq`, and periodic `heartbeat` frames. Clients must ignore a frame whose `type` or fields they do not recognise, without closing the stream or clearing the board. A client that receives two state-bearing frames applies the one with the higher `lastSeq` and ignores the older one. There are no client-to-server frames: resume is a new request whose `Last-Event-ID` (or `fromSeq` query parameter) the server resolves.',
         title='RealtimeMessage',
     )

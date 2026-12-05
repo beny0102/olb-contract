@@ -2,78 +2,49 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:olb:v1:realtime",
   "title": "RealtimeMessage",
-  "description": "The WebSocket envelope. Clients and servers both use it; direction is implied by message type. Every subscriber receives a snapshot before any delta.",
+  "description": "One server-to-client frame of the live game stream, sent as Server-Sent Events (text/event-stream). Each `data:` line carries exactly one JSON object that matches this schema; SSE comments and retry hints are transport details, not frames. The server sends one `snapshot` on connect, a `state` frame after every append that advances `lastSeq`, and periodic `heartbeat` frames. Clients must ignore a frame whose `type` or fields they do not recognise, without closing the stream or clearing the board. A client that receives two state-bearing frames applies the one with the higher `lastSeq` and ignores the older one. There are no client-to-server frames: resume is a new request whose `Last-Event-ID` (or `fromSeq` query parameter) the server resolves.",
   "oneOf": [
-    { "$ref": "#/$defs/SubscribeMessage" },
-    { "$ref": "#/$defs/PingMessage" },
     { "$ref": "#/$defs/SnapshotMessage" },
-    { "$ref": "#/$defs/EventMessage" },
-    { "$ref": "#/$defs/HeartbeatMessage" },
-    { "$ref": "#/$defs/ByeMessage" }
+    { "$ref": "#/$defs/StateMessage" },
+    { "$ref": "#/$defs/HeartbeatMessage" }
   ],
   "$defs": {
-    "SubscribeMessage": {
-      "title": "SubscribeMessage",
-      "type": "object",
-      "required": ["type", "gameId"],
-      "properties": {
-        "type": { "const": "subscribe" },
-        "gameId": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
-        "fromSeq": {
-          "type": "integer",
-          "minimum": 0,
-          "description": "Resume point. If the sequence has been evicted from the ring buffer, the server answers with a snapshot instead."
-        }
-      }
-    },
-    "PingMessage": {
-      "title": "PingMessage",
-      "type": "object",
-      "required": ["type"],
-      "properties": { "type": { "const": "ping" } }
-    },
     "SnapshotMessage": {
       "title": "SnapshotMessage",
+      "description": "The first frame on a stream. `state` is the folded game state at `lastSeq`; `seq` repeats the same cursor for clients that only read one of the two fields.",
       "type": "object",
-      "required": ["type", "gameId", "seq", "state"],
+      "required": ["type", "gameId", "seq", "lastSeq", "state"],
       "properties": {
         "type": { "const": "snapshot" },
         "gameId": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
         "seq": { "type": "integer", "minimum": 0 },
+        "lastSeq": { "type": "integer", "minimum": 0 },
         "state": { "$ref": "urn:olb:v1:common#/$defs/gameState" }
       }
     },
-    "EventMessage": {
-      "title": "EventMessage",
+    "StateMessage": {
+      "title": "StateMessage",
+      "description": "A state advance after an append. `lastSeq` equals `state.lastSeq`; clients apply it only when it is greater than the cursor they already rendered.",
       "type": "object",
-      "required": ["type", "gameId", "seq", "event"],
+      "required": ["type", "gameId", "seq", "lastSeq", "state"],
       "properties": {
-        "type": { "const": "event" },
+        "type": { "const": "state" },
         "gameId": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
         "seq": { "type": "integer", "minimum": 0 },
-        "event": { "$ref": "urn:olb:v1:event" }
+        "lastSeq": { "type": "integer", "minimum": 0 },
+        "state": { "$ref": "urn:olb:v1:common#/$defs/gameState" }
       }
     },
     "HeartbeatMessage": {
       "title": "HeartbeatMessage",
+      "description": "Keeps proxies and idle connections alive without inventing game state. It repeats the last delivered cursor and never changes the rendered board.",
       "type": "object",
-      "required": ["type", "serverTime"],
+      "required": ["type", "gameId", "seq", "lastSeq"],
       "properties": {
         "type": { "const": "heartbeat" },
-        "serverTime": { "$ref": "urn:olb:v1:common#/$defs/timestamp" }
-      }
-    },
-    "ByeMessage": {
-      "title": "ByeMessage",
-      "type": "object",
-      "required": ["type", "reason"],
-      "properties": {
-        "type": { "const": "bye" },
-        "reason": {
-          "type": "string",
-          "enum": ["backpressure", "server_shutdown", "game_finished", "slow_client", "error"],
-          "description": "Sent before the server closes a connection. A slow client is dropped rather than buffered unboundedly."
-        }
+        "gameId": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
+        "seq": { "type": "integer", "minimum": 0 },
+        "lastSeq": { "type": "integer", "minimum": 0 }
       }
     }
   }
