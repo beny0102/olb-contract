@@ -33,7 +33,7 @@
     { "file": "track-negative-time.json", "schema": "track" },
     { "file": "track-vision-no-quality.json", "schema": "track" },
     { "file": "realtime-unknown-type.json", "schema": "realtime" },
-    { "file": "realtime-state-missing-lastseq.json", "schema": "realtime" }
+    { "file": "realtime-heartbeat-missing-cursor.json", "schema": "realtime" }
   ],
   "forward": [
     { "file": "event-future-field.json", "schema": "event" },

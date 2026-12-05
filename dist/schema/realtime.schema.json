@@ -122,13 +122,12 @@
     },
     "SnapshotMessage": {
       "title": "SnapshotMessage",
-      "description": "The first frame on a stream. `state` is the folded game state at `lastSeq`; `seq` repeats the same cursor for clients that only read one of the two fields.",
+      "description": "The first frame on a stream. `state` is the folded game state at the cursor. The current API always sends both `seq` and `lastSeq` with the same value; `lastSeq` may be absent in a projection that only carries `seq`, in which case `seq` is the cursor.",
       "type": "object",
       "required": [
         "type",
         "gameId",
         "seq",
-        "lastSeq",
         "state"
       ],
       "properties": {
@@ -153,13 +152,12 @@
     },
     "StateMessage": {
       "title": "StateMessage",
-      "description": "A state advance after an append. `lastSeq` equals `state.lastSeq`; clients apply it only when it is greater than the cursor they already rendered.",
+      "description": "A state advance after an append. The current API sends `lastSeq` equal to `state.lastSeq`; when it is absent the cursor is `seq`. Clients apply it only when the cursor is greater than the one they already rendered.",
       "type": "object",
       "required": [
         "type",
         "gameId",
         "seq",
-        "lastSeq",
         "state"
       ],
       "properties": {

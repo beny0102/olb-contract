@@ -19,13 +19,13 @@ export type TeamSide = "home" | "away";
 export type FieldingPosition = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "DH" | "PH" | "PR";
 
 /**
- * The first frame on a stream. `state` is the folded game state at `lastSeq`; `seq` repeats the same cursor for clients that only read one of the two fields.
+ * The first frame on a stream. `state` is the folded game state at the cursor. The current API always sends both `seq` and `lastSeq` with the same value; `lastSeq` may be absent in a projection that only carries `seq`, in which case `seq` is the cursor.
  */
 export interface SnapshotMessage {
   type: "snapshot";
   gameId: Uuid;
   seq: number;
-  lastSeq: number;
+  lastSeq?: number;
   state: GameState;
   [k: string]: unknown;
 }
@@ -113,13 +113,13 @@ export interface RulesProfile {
   [k: string]: unknown;
 }
 /**
- * A state advance after an append. `lastSeq` equals `state.lastSeq`; clients apply it only when it is greater than the cursor they already rendered.
+ * A state advance after an append. The current API sends `lastSeq` equal to `state.lastSeq`; when it is absent the cursor is `seq`. Clients apply it only when the cursor is greater than the one they already rendered.
  */
 export interface StateMessage {
   type: "state";
   gameId: Uuid;
   seq: number;
-  lastSeq: number;
+  lastSeq?: number;
   state: GameState;
   [k: string]: unknown;
 }
