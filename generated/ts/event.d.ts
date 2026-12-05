@@ -297,7 +297,17 @@ export interface GameStartPayload {
         }
       ];
   startedAt?: Timestamp;
+  home?: TeamDescriptor;
+  away?: TeamDescriptor;
   rules?: RulesProfile;
+  [k: string]: unknown;
+}
+/**
+ * Display identity of a team in this game. `teamSeasonId` is the season-scoped registration, not a permanent franchise id.
+ */
+export interface TeamDescriptor {
+  name: string;
+  teamSeasonId?: Uuid;
   [k: string]: unknown;
 }
 /**
@@ -314,6 +324,9 @@ export interface RulesProfile {
   [k: string]: unknown;
 }
 export interface GameEndPayload {
+  /**
+   * `completed` and `shortened` are final results. `forfeit` is final. `suspended`, `rain`, `darkness` and `other` end the game in a suspended state that `game.resume` can continue; `rain` and `darkness` are the historical spellings and must not be read as final.
+   */
   reason: "completed" | "shortened" | "forfeit" | "suspended" | "rain" | "darkness" | "other";
   finalScore: Score;
   [k: string]: unknown;
@@ -569,6 +582,9 @@ export interface SubstitutionPayload {
   [k: string]: unknown;
 }
 export interface PitchPayload {
+  /**
+   * Producer-assigned pitch sequence number, informative only. The fold derives its own count from the calls.
+   */
   pitchNo: number;
   batter: Uuid;
   pitcher: Uuid;
@@ -595,7 +611,7 @@ export interface Count {
 export interface BallInPlayPayload {
   batter: Uuid;
   /**
-   * Retrosheet-style event code with modifiers, e.g. S8, D7/L, HR/F, E5/G, FC6.
+   * Retrosheet-style event code with modifiers, e.g. S8, D7/L, HR/F, E5/G, FC6, 6-3/G, SAC, DP. When `runnersAdvanced` has no entry for the batter, the code prefix determines the batter's destination; see the README semantics table.
    */
   code: string;
   description?: string;
@@ -894,6 +910,8 @@ export interface BallInPlayPayload {
       ];
   runsBattedIn: number;
   /**
+   * Every runner whose base changed, including the batter when the batter reached base. An explicit batter entry (`from: "B"`) is authoritative. When it is absent, the batter is out unless the code prefix derives a base: 1B/S<n> to first, 2B/D<n> to second, 3B/T<n> to third, HR to home, E to first, FC to first.
+   *
    * @maxItems 4
    */
   runnersAdvanced?:
@@ -987,6 +1005,9 @@ export interface InningEndPayload {
   inning: number;
   half: HalfInning;
   runsScored: number;
+  /**
+   * Outs recorded in the half at retirement, including the third out. Live `gameState.outs` is capped at 2; only this event advances the half.
+   */
   outs: number;
   [k: string]: unknown;
 }
@@ -1054,11 +1075,17 @@ export interface EjectionPayload {
   reason: string;
   [k: string]: unknown;
 }
+/**
+ * Interrupts a live game in place; the fold sets status `suspended` and keeps the half, count and bases. The next event must be `game.resume` before play continues.
+ */
 export interface GameSuspendPayload {
   reason: string;
   at?: Timestamp;
   [k: string]: unknown;
 }
+/**
+ * Continues a suspended game. Valid only when the current status is `suspended`; the fold sets status `live` and leaves the rest of the state untouched.
+ */
 export interface GameResumePayload {
   at?: Timestamp;
   [k: string]: unknown;

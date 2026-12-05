@@ -76,6 +76,10 @@ class Role1(StrEnum):
 
 
 class Reason1(StrEnum):
+    """
+    `completed` and `shortened` are final results. `forfeit` is final. `suspended`, `rain`, `darkness` and `other` end the game in a suspended state that `game.resume` can continue; `rain` and `darkness` are the historical spellings and must not be read as final.
+    """
+
     completed = 'completed'
     shortened = 'shortened'
     forfeit = 'forfeit'
@@ -322,14 +326,18 @@ class BallInPlayPayload(BaseModel):
     batter: Uuid
     code: str = Field(
         ...,
-        description='Retrosheet-style event code with modifiers, e.g. S8, D7/L, HR/F, E5/G, FC6.',
+        description="Retrosheet-style event code with modifiers, e.g. S8, D7/L, HR/F, E5/G, FC6, 6-3/G, SAC, DP. When `runnersAdvanced` has no entry for the batter, the code prefix determines the batter's destination; see the README semantics table.",
         max_length=64,
         pattern='^[A-Za-z0-9()/.,+\\-*#!? ]+$',
     )
     description: str | None = Field(None, max_length=500)
     fielders: list[Fielder] | None = Field(None, max_length=9)
     runsBattedIn: int = Field(..., ge=0, le=4)
-    runnersAdvanced: list[RunnersAdvancedItem] | None = Field(None, max_length=4)
+    runnersAdvanced: list[RunnersAdvancedItem] | None = Field(
+        None,
+        description='Every runner whose base changed, including the batter when the batter reached base. An explicit batter entry (`from: "B"`) is authoritative. When it is absent, the batter is out unless the code prefix derives a base: 1B/S<n> to first, 2B/D<n> to second, 3B/T<n> to third, HR to home, E to first, FC to first.',
+        max_length=4,
+    )
     trackRef: Uuid | None = None
     raw: str | None = Field(
         None,
@@ -373,23 +381,26 @@ class Envelope(BaseModel):
 
 
 class GameEndPayload(BaseModel):
-    reason: Reason1
+    reason: Reason1 = Field(
+        ...,
+        description='`completed` and `shortened` are final results. `forfeit` is final. `suspended`, `rain`, `darkness` and `other` end the game in a suspended state that `game.resume` can continue; `rain` and `darkness` are the historical spellings and must not be read as final.',
+    )
     finalScore: Score
 
 
 class GameResumePayload(BaseModel):
+    """
+    Continues a suspended game. Valid only when the current status is `suspended`; the fold sets status `live` and leaves the rest of the state untouched.
+    """
+
     at: Timestamp | None = None
 
 
-class GameStartPayload(BaseModel):
-    venue: str | None = Field(None, max_length=200)
-    fieldCondition: FieldCondition | None = None
-    umpires: list[Umpire] | None = Field(None, max_length=6)
-    startedAt: Timestamp | None = None
-    rules: RulesProfile | None = None
-
-
 class GameSuspendPayload(BaseModel):
+    """
+    Interrupts a live game in place; the fold sets status `suspended` and keeps the half, count and bases. The next event must be `game.resume` before play continues.
+    """
+
     reason: str = Field(..., max_length=500, min_length=1)
     at: Timestamp | None = None
 
@@ -398,7 +409,12 @@ class InningEndPayload(BaseModel):
     inning: int = Field(..., ge=1)
     half: HalfInning
     runsScored: int = Field(..., ge=0)
-    outs: int = Field(..., ge=1, le=3)
+    outs: int = Field(
+        ...,
+        description='Outs recorded in the half at retirement, including the third out. Live `gameState.outs` is capped at 2; only this event advances the half.',
+        ge=1,
+        le=3,
+    )
 
 
 class InterferencePayload(BaseModel):
@@ -427,7 +443,11 @@ class LineupSetPayload(BaseModel):
 
 
 class PitchPayload(BaseModel):
-    pitchNo: int = Field(..., ge=1)
+    pitchNo: int = Field(
+        ...,
+        description='Producer-assigned pitch sequence number, informative only. The fold derives its own count from the calls.',
+        ge=1,
+    )
     batter: Uuid
     pitcher: Uuid
     count: Count
@@ -464,6 +484,15 @@ class SubstitutionPayload(BaseModel):
     )
 
 
+class TeamDescriptor(BaseModel):
+    """
+    Display identity of a team in this game. `teamSeasonId` is the season-scoped registration, not a permanent franchise id.
+    """
+
+    name: str = Field(..., max_length=120, min_length=1)
+    teamSeasonId: Uuid | None = None
+
+
 class UnknownEvent(Envelope):
     """
     An event whose `type` this version does not know. The envelope is still validated and the payload must be an object, but no payload field is interpreted. Consumers must skip it when folding state, log it, and keep it in the log. This is how a later minor version adds event types without breaking an older reader.
@@ -476,15 +505,6 @@ class UnknownEvent(Envelope):
         pattern='^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$',
     )
     payload: dict[str, Any]
-
-
-class GameStartEvent(Envelope):
-    """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
-    """
-
-    type: Literal['game.start']
-    payload: GameStartPayload
 
 
 class GameEndEvent(Envelope):
@@ -611,6 +631,25 @@ class GameResumeEvent(Envelope):
 
     type: Literal['game.resume']
     payload: GameResumePayload
+
+
+class GameStartPayload(BaseModel):
+    venue: str | None = Field(None, max_length=200)
+    fieldCondition: FieldCondition | None = None
+    umpires: list[Umpire] | None = Field(None, max_length=6)
+    startedAt: Timestamp | None = None
+    home: TeamDescriptor | None = None
+    away: TeamDescriptor | None = None
+    rules: RulesProfile | None = None
+
+
+class GameStartEvent(Envelope):
+    """
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
+    """
+
+    type: Literal['game.start']
+    payload: GameStartPayload
 
 
 class Event(

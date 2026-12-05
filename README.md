@@ -62,7 +62,104 @@ Three properties are deliberate and worth knowing before you use it:
 
 1. **Events are append-only.** Corrections are new events with `revisionOf` set. Nothing is mutated, ever.
 2. **Every measurement carries uncertainty.** A track sample without `sigma` is rejected — a point without an error estimate is not a measurement.
-3. **Unknown fields are allowed.** A consumer built against `1.0` accepts payloads from `1.4` that added fields. New *event types* are ignored, not fatal.
+3. **Unknown fields and event types are allowed.** A consumer built against `1.0` accepts payloads from `1.4` that added fields. An event of an unknown type is structurally valid; `parseEvent` refuses to narrow it and throws `UnknownEventTypeError`, while `parseAnyEvent` returns it as an opaque `UnknownEvent`. The fold logs it and skips it.
+
+## Semantics
+
+These rules are normative. The schema validates shape; a consumer that folds
+state must also enforce ordering and cross-event rules, because JSON Schema
+cannot express them.
+
+### Folding the log
+
+- Apply events in ascending `seq`, starting from an empty initial state.
+- An event whose type this version does not know is **skipped**, but kept in
+  the log and counted by `lastSeq`.
+- An event with `revisionOf` supersedes the event whose `id` it names. A
+  superseded event is skipped; a later revision in the chain applies.
+- `amendment` is an audit record: it does not change state. When
+  `payload.replacement` is `null` it voids the target (legacy producers); new
+  corrections use `revisionOf` instead (see *Amendments and corrections*).
+- `discrepancy`, `note` and `ejection` are audit-only and never change state.
+- `lastSeq` is the maximum `seq` ever appended, including skipped, superseded
+  and voided entries. It is not the number of applied events.
+
+### Outs and the end of a half
+
+`gameState.outs` is always **0..2** while the half is live: the third out is
+never stored in state. The third out is recorded by the `inning.end` event,
+whose `payload.outs` is 1..3 and includes it.
+
+A fold must **not** advance the half on a third out by itself. It increments
+live outs up to 2, and only an explicit `inning.end` flips `half`/`inning`,
+clears bases and count, resets outs to 0 and switches `battingTeam`. A
+scorekeeper that records the third out appends `inning.end` with `outs: 3`
+immediately after the play. An `inning.end` with fewer than 3 outs is legal
+only for a walk-off, forfeit or suspended half; it still ends the half.
+
+### Batter destination on a ball in play
+
+`ball_in_play.payload.runnersAdvanced` lists every runner whose base changed.
+When it contains an entry with `from: "B"`, that entry is **authoritative** for
+the batter. When it does not, the batter is out unless the code prefix derives
+a base:
+
+| Code prefix | Batter destination |
+| --- | --- |
+| `1B`, `S` followed by a digit (scatter `S8`) | first |
+| `2B`, `D` followed by a digit (scatter `D7/L`) | second |
+| `3B`, `T` followed by a digit | third |
+| `HR` | home, and the batter scores |
+| `E` | first |
+| `FC` | first |
+| anything else (`6-3/G`, `SAC`, `DP`, `FO`, ...) | batter is out, no base |
+
+The derived destination obeys the same rules as an explicit one: a derived
+`HR` adds a run, a derived base occupies that base, and runners forced by the
+derived batter advance only when the producer lists them in
+`runnersAdvanced`. `runsBattedIn` is informative for display; the fold counts
+runs from destinations, not from this field.
+
+### Pitch count
+
+`pitch.payload.count` is the count **before** the pitch is applied, exactly as
+the scorekeeper saw it. It is informative. A fold derives balls and strikes
+from the `call` sequence (`B`/`P`/`I` ball, `C`/`S`/`Q` strike, `F`/`T` with
+two strikes stay at two, `H` hit-by-pitch, `X` in play) and must not read the
+payload count. `pitchNo` is a producer sequence number, also informative.
+
+### Lifecycle
+
+| Event | Status after fold | Notes |
+| --- | --- | --- |
+| `game.start` | `live` | Full reset; optional `home`/`away` descriptors and `rules` |
+| `game.suspend` | `suspended` | In-place; half, count, bases and outs are kept |
+| `game.resume` | `live` | **Only valid when the current status is `suspended`** |
+| `game.end` | `final` or `suspended` | See the reason mapping below |
+
+`game.end` reasons `completed` and `shortened` are final results (`shortened`
+is a regulation-shortened but complete game). `forfeit` is final.
+`suspended`, `rain`, `darkness` and `other` set status `suspended` and are
+resumable with `game.resume`; the historical reason spellings `rain` and
+`darkness` do **not** mean final. A fold that currently maps every non-final
+reason to `suspended` is correct; it must additionally reject `game.resume`
+when the current status is not `suspended`.
+
+### Live stream
+
+The API emits Server-Sent Events (`text/event-stream`), one JSON object per
+`data:` line:
+
+- `snapshot` — `{ type, gameId, seq, lastSeq, state }`, sent once on connect;
+- `state` — the same shape after an append; apply it only when `lastSeq` is
+  greater than the cursor already rendered;
+- `heartbeat` — `{ type, gameId, seq, lastSeq }`, repeats the cursor.
+
+`seq` and `lastSeq` both carry the folded `state.lastSeq`; `state.lastSeq`
+equals the frame's `lastSeq`. Clients must ignore any frame whose `type` or
+fields they do not recognise, without closing the stream or clearing the
+board. There are no client-to-server frames; a reconnect is a new request with
+`Last-Event-ID` or `fromSeq`.
 
 ## Install
 

@@ -172,6 +172,17 @@
     { "$ref": "#/$defs/UnknownEvent" }
   ],
   "$defs": {
+    "TeamDescriptor": {
+      "title": "TeamDescriptor",
+      "description": "Display identity of a team in this game. `teamSeasonId` is the season-scoped registration, not a permanent franchise id.",
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "teamSeasonId": { "$ref": "urn:olb:v1:common#/$defs/uuid" }
+      }
+    },
+
     "UnknownEvent": {
       "title": "UnknownEvent",
       "description": "An event whose `type` this version does not know. The envelope is still validated and the payload must be an object, but no payload field is interpreted. Consumers must skip it when folding state, log it, and keep it in the log. This is how a later minor version adds event types without breaking an older reader.",
@@ -254,6 +265,8 @@
           }
         },
         "startedAt": { "$ref": "urn:olb:v1:common#/$defs/timestamp" },
+        "home": { "$ref": "#/$defs/TeamDescriptor" },
+        "away": { "$ref": "#/$defs/TeamDescriptor" },
         "rules": { "$ref": "urn:olb:v1:common#/$defs/RulesProfile" }
       }
     },
@@ -262,7 +275,11 @@
       "type": "object",
       "required": ["reason", "finalScore"],
       "properties": {
-        "reason": { "type": "string", "enum": ["completed", "shortened", "forfeit", "suspended", "rain", "darkness", "other"] },
+        "reason": {
+          "type": "string",
+          "enum": ["completed", "shortened", "forfeit", "suspended", "rain", "darkness", "other"],
+          "description": "`completed` and `shortened` are final results. `forfeit` is final. `suspended`, `rain`, `darkness` and `other` end the game in a suspended state that `game.resume` can continue; `rain` and `darkness` are the historical spellings and must not be read as final."
+        },
         "finalScore": { "$ref": "urn:olb:v1:common#/$defs/score" }
       }
     },
@@ -311,10 +328,17 @@
       "type": "object",
       "required": ["pitchNo", "batter", "pitcher", "count", "call"],
       "properties": {
-        "pitchNo": { "type": "integer", "minimum": 1 },
+        "pitchNo": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Producer-assigned pitch sequence number, informative only. The fold derives its own count from the calls."
+        },
         "batter": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
         "pitcher": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
-        "count": { "$ref": "urn:olb:v1:common#/$defs/count" },
+        "count": {
+          "$ref": "urn:olb:v1:common#/$defs/count",
+          "description": "Count BEFORE this pitch is applied, as displayed to the scorekeeper. Informative: the fold derives the count from ball/strike calls."
+        },
         "call": {
           "type": "string",
           "enum": ["B", "C", "S", "F", "T", "X", "P", "Q", "H", "I"],
@@ -338,7 +362,7 @@
           "type": "string",
           "maxLength": 64,
           "pattern": "^[A-Za-z0-9()/.,+\\-*#!? ]+$",
-          "description": "Retrosheet-style event code with modifiers, e.g. S8, D7/L, HR/F, E5/G, FC6."
+          "description": "Retrosheet-style event code with modifiers, e.g. S8, D7/L, HR/F, E5/G, FC6, 6-3/G, SAC, DP. When `runnersAdvanced` has no entry for the batter, the code prefix determines the batter's destination; see the README semantics table."
         },
         "description": { "type": "string", "maxLength": 500 },
         "fielders": {
@@ -358,6 +382,7 @@
         "runnersAdvanced": {
           "type": "array",
           "maxItems": 4,
+          "description": "Every runner whose base changed, including the batter when the batter reached base. An explicit batter entry (`from: \"B\"`) is authoritative. When it is absent, the batter is out unless the code prefix derives a base: 1B/S<n> to first, 2B/D<n> to second, 3B/T<n> to third, HR to home, E to first, FC to first.",
           "items": {
             "type": "object",
             "required": ["player", "from", "to"],
@@ -408,7 +433,12 @@
         "inning": { "type": "integer", "minimum": 1 },
         "half": { "$ref": "urn:olb:v1:common#/$defs/halfInning" },
         "runsScored": { "type": "integer", "minimum": 0 },
-        "outs": { "type": "integer", "minimum": 1, "maximum": 3 }
+        "outs": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "Outs recorded in the half at retirement, including the third out. Live `gameState.outs` is capped at 2; only this event advances the half."
+        }
       }
     },
 
@@ -482,6 +512,7 @@
 
     "GameSuspendPayload": {
       "type": "object",
+      "description": "Interrupts a live game in place; the fold sets status `suspended` and keeps the half, count and bases. The next event must be `game.resume` before play continues.",
       "required": ["reason"],
       "properties": {
         "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
@@ -491,6 +522,7 @@
 
     "GameResumePayload": {
       "type": "object",
+      "description": "Continues a suspended game. Valid only when the current status is `suspended`; the fold sets status `live` and leaves the rest of the state untouched.",
       "properties": {
         "at": { "$ref": "urn:olb:v1:common#/$defs/timestamp" }
       }
