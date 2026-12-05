@@ -97,6 +97,18 @@ export type DiscrepancyEvent = Envelope & {
   payload: DiscrepancyPayload;
   [k: string]: unknown;
 };
+/**
+ * A machine/human conflict awaiting review. A `resolved` discrepancy must say how it was resolved; an `open` one may omit the resolution.
+ */
+export type DiscrepancyPayload = {
+  targetSeq: number;
+  field: string;
+  humanValue?: unknown;
+  machineValue?: unknown;
+  status: "open" | "resolved";
+  resolution?: string;
+  [k: string]: unknown;
+};
 export type AmendmentEvent = Envelope & {
   type: "amendment";
   payload: AmendmentPayload;
@@ -1009,15 +1021,6 @@ export interface InningEndPayload {
    * Outs recorded in the half at retirement, including the third out. Live `gameState.outs` is capped at 2; only this event advances the half.
    */
   outs: number;
-  [k: string]: unknown;
-}
-export interface DiscrepancyPayload {
-  targetSeq: number;
-  field: string;
-  humanValue?: unknown;
-  machineValue?: unknown;
-  status: "open" | "resolved";
-  resolution?: string;
   [k: string]: unknown;
 }
 /**

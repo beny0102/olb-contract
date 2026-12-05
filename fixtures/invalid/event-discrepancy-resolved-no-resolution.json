@@ -1,0 +1,18 @@
+{
+  "contract": "olb.event/1",
+  "id": "0192f3a1-7c2e-7c45-9a3f-2b1d4e5f6b13",
+  "gameId": "0192f3a0-5b11-7a02-8f3c-1c9d2e3f4a50",
+  "seq": 713,
+  "occurredAt": "2026-06-01T18:20:00.000Z",
+  "recordedAt": "2026-06-01T18:20:01.000Z",
+  "source": "human",
+  "actor": { "kind": "user", "id": "scorer-14" },
+  "type": "discrepancy",
+  "payload": {
+    "targetSeq": 702,
+    "field": "payload.call",
+    "humanValue": "S",
+    "machineValue": "B",
+    "status": "resolved"
+  }
+}

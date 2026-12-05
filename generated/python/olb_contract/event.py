@@ -59,6 +59,10 @@ class Status(StrEnum):
 
 
 class DiscrepancyPayload(BaseModel):
+    """
+    A machine/human conflict awaiting review. A `resolved` discrepancy must say how it was resolved; an `open` one may omit the resolution.
+    """
+
     targetSeq: int = Field(..., ge=0)
     field: str = Field(..., max_length=120, min_length=1)
     humanValue: Any | None = None

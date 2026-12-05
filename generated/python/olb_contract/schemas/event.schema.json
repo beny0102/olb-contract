@@ -509,10 +509,33 @@
     },
     "DiscrepancyPayload": {
       "type": "object",
+      "description": "A machine/human conflict awaiting review. A `resolved` discrepancy must say how it was resolved; an `open` one may omit the resolution.",
       "required": [
         "targetSeq",
         "field",
         "status"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "resolved"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "resolution"
+            ],
+            "properties": {
+              "resolution": true
+            }
+          }
+        }
       ],
       "properties": {
         "targetSeq": {

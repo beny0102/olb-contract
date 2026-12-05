@@ -21,6 +21,7 @@
   "invalid": [
     { "file": "event-bad-pitch-call.json", "schema": "event" },
     { "file": "event-placed-from-base.json", "schema": "event" },
+    { "file": "event-discrepancy-resolved-no-resolution.json", "schema": "event" },
     { "file": "track-missing-sigma.json", "schema": "track" },
     { "file": "track-negative-time.json", "schema": "track" },
     { "file": "track-vision-no-quality.json", "schema": "track" },
