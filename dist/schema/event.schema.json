@@ -382,7 +382,8 @@
         },
         "note": {
           "type": "string",
-          "maxLength": 1000
+          "maxLength": 1000,
+          "x-olb-private": true
         },
         "replacement": {
           "type": "null",
@@ -409,7 +410,8 @@
         },
         "description": {
           "type": "string",
-          "maxLength": 500
+          "maxLength": 500,
+          "x-olb-private": true
         },
         "fielders": {
           "type": "array",
@@ -500,6 +502,7 @@
         "raw": {
           "type": "string",
           "maxLength": 200,
+          "x-olb-private": true,
           "description": "Verbatim input as received, retained so a parser bug is recoverable without re-watching video."
         }
       }
@@ -532,7 +535,8 @@
         },
         "resolution": {
           "type": "string",
-          "maxLength": 500
+          "maxLength": 500,
+          "x-olb-private": true
         }
       }
     },
@@ -561,7 +565,8 @@
         "reason": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 500
+          "maxLength": 500,
+          "x-olb-private": true
         }
       }
     },
@@ -682,7 +687,8 @@
             "properties": {
               "name": {
                 "type": "string",
-                "maxLength": 120
+                "maxLength": 120,
+                "x-olb-private": true
               },
               "role": {
                 "type": "string",
@@ -722,7 +728,8 @@
         "reason": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 500
+          "maxLength": 500,
+          "x-olb-private": true
         },
         "at": {
           "$ref": "#/$defs/timestamp"
@@ -781,7 +788,8 @@
         },
         "description": {
           "type": "string",
-          "maxLength": 500
+          "maxLength": 500,
+          "x-olb-private": true
         }
       }
     },
@@ -833,11 +841,13 @@
         "text": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 4000
+          "maxLength": 4000,
+          "x-olb-private": true
         },
         "tags": {
           "type": "array",
           "maxItems": 10,
+          "x-olb-private": true,
           "items": {
             "type": "string",
             "maxLength": 40
@@ -1147,7 +1157,8 @@
         "id": {
           "type": "string",
           "minLength": 1,
-          "maxLength": 128
+          "maxLength": 128,
+          "x-olb-private": true
         }
       }
     },

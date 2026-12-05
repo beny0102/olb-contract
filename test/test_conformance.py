@@ -6,6 +6,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 from olb_contract import (
     KNOWN_EVENT_TYPES,
+    PRIVATE_FIELDS,
     UnknownEventTypeError,
     is_known_event_type,
     load_schema,
@@ -86,3 +87,17 @@ def test_invalid_event_is_rejected_even_for_an_unknown_type():
     del document["actor"]
     with pytest.raises(Exception):
         parse_any_event(document)
+
+
+def test_private_fields_are_derived_from_schema_annotations():
+    assert PRIVATE_FIELDS["note"] == ["actor.id", "payload.tags", "payload.text"]
+    assert PRIVATE_FIELDS["game.start"] == ["actor.id", "payload.umpires[].name"]
+    assert PRIVATE_FIELDS["ball_in_play"] == [
+        "actor.id",
+        "payload.description",
+        "payload.raw",
+    ]
+    assert PRIVATE_FIELDS["interference"] == ["actor.id", "payload.description"]
+    assert PRIVATE_FIELDS["amendment"] == ["actor.id", "payload.note"]
+    assert PRIVATE_FIELDS["pitch"] == ["actor.id"]
+    assert sorted(PRIVATE_FIELDS) == sorted(KNOWN_EVENT_TYPES)

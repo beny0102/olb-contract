@@ -259,7 +259,7 @@
             "type": "object",
             "required": ["name"],
             "properties": {
-              "name": { "type": "string", "maxLength": 120 },
+              "name": { "type": "string", "maxLength": 120, "x-olb-private": true },
               "role": { "type": "string", "enum": ["plate", "first", "second", "third", "left", "right"] }
             }
           }
@@ -364,7 +364,7 @@
           "pattern": "^[A-Za-z0-9()/.,+\\-*#!? ]+$",
           "description": "Retrosheet-style event code with modifiers, e.g. S8, D7/L, HR/F, E5/G, FC6, 6-3/G, SAC, DP. When `runnersAdvanced` has no entry for the batter, the code prefix determines the batter's destination; see the README semantics table."
         },
-        "description": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 500, "x-olb-private": true },
         "fielders": {
           "type": "array",
           "maxItems": 9,
@@ -395,7 +395,7 @@
           }
         },
         "trackRef": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
-        "raw": { "type": "string", "maxLength": 200, "description": "Verbatim input as received, retained so a parser bug is recoverable without re-watching video." }
+        "raw": { "type": "string", "maxLength": 200, "x-olb-private": true, "description": "Verbatim input as received, retained so a parser bug is recoverable without re-watching video." }
       }
     },
 
@@ -451,7 +451,7 @@
         "humanValue": {},
         "machineValue": {},
         "status": { "type": "string", "enum": ["open", "resolved"] },
-        "resolution": { "type": "string", "maxLength": 500 }
+        "resolution": { "type": "string", "maxLength": 500, "x-olb-private": true }
       }
     },
 
@@ -470,7 +470,7 @@
           "description": "UUIDv7 of the amended event. Authoritative over `targetSeq`; the target must exist in the same game and precede this amendment."
         },
         "reason": { "type": "string", "enum": ["data_entry", "rule_misapplication", "official_scoring", "video_review", "other"] },
-        "note": { "type": "string", "maxLength": 1000 },
+        "note": { "type": "string", "maxLength": 1000, "x-olb-private": true },
         "replacement": {
           "type": "null",
           "description": "Deprecated: producers send null here and it will be removed in a later major. To replace an event, append a corrected event whose envelope `revisionOf` names the event it supersedes."
@@ -482,8 +482,13 @@
       "type": "object",
       "required": ["text"],
       "properties": {
-        "text": { "type": "string", "minLength": 1, "maxLength": 4000 },
-        "tags": { "type": "array", "maxItems": 10, "items": { "type": "string", "maxLength": 40 } }
+        "text": { "type": "string", "minLength": 1, "maxLength": 4000, "x-olb-private": true },
+        "tags": {
+          "type": "array",
+          "maxItems": 10,
+          "x-olb-private": true,
+          "items": { "type": "string", "maxLength": 40 }
+        }
       }
     },
 
@@ -495,7 +500,7 @@
         "batter": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
         "kind": { "type": "string", "enum": ["catcher", "obstruction", "other"] },
         "fielder": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
-        "description": { "type": "string", "maxLength": 500 }
+        "description": { "type": "string", "maxLength": 500, "x-olb-private": true }
       }
     },
 
@@ -506,7 +511,7 @@
       "properties": {
         "person": { "$ref": "urn:olb:v1:common#/$defs/uuid" },
         "role": { "type": "string", "enum": ["player", "coach", "manager", "umpire", "other"] },
-        "reason": { "type": "string", "minLength": 1, "maxLength": 500 }
+        "reason": { "type": "string", "minLength": 1, "maxLength": 500, "x-olb-private": true }
       }
     },
 
@@ -515,7 +520,7 @@
       "description": "Interrupts a live game in place; the fold sets status `suspended` and keeps the half, count and bases. The next event must be `game.resume` before play continues.",
       "required": ["reason"],
       "properties": {
-        "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 500, "x-olb-private": true },
         "at": { "$ref": "urn:olb:v1:common#/$defs/timestamp" }
       }
     },

@@ -58,6 +58,16 @@ envelope `revisionOf` set to the event it supersedes. A superseded or voided
 event is skipped by the fold, but its `seq` still counts: `lastSeq` is the
 highest entry ever appended, not the highest entry applied.
 
+### Private fields
+
+Free text is private by default (ADR 0013). The schema marks every free-text
+field with `"x-olb-private": true`, including `actor.id`. `PRIVATE_FIELDS`
+exports the resulting paths per event type, relative to the event:
+`payload.text`, `payload.tags`, `payload.umpires[].name`, `actor.id`. Use it to
+redact an event before it crosses into a public projection; the fold never
+reads these fields. Unknown payload fields and `actor.id` become redactable
+once a consumer uses this list instead of a hand-maintained one.
+
 Three properties are deliberate and worth knowing before you use it:
 
 1. **Events are append-only.** Corrections are new events with `revisionOf` set. Nothing is mutated, ever.

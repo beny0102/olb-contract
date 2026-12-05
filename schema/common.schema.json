@@ -43,7 +43,7 @@
       "required": ["kind", "id"],
       "properties": {
         "kind": { "type": "string", "enum": ["user", "service", "system"] },
-        "id": { "type": "string", "minLength": 1, "maxLength": 128 }
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "x-olb-private": true }
       }
     },
     "confidence": {

@@ -6,6 +6,7 @@ import Ajv2020 from "ajv/dist/2020.js";
 import addFormats from "ajv-formats";
 import {
   KNOWN_EVENT_TYPES,
+  PRIVATE_FIELDS,
   REALTIME_MEDIA_TYPE,
   UnknownEventTypeError,
   isKnownEventType,
@@ -122,4 +123,14 @@ test("the live stream is the SSE snapshot, state and heartbeat frames", () => {
 test("a realtime error names the media type", () => {
   const frame = readJson("fixtures/invalid/realtime-unknown-type.json");
   assert.throws(() => parseRealtimeMessage(frame), /text\/event-stream/);
+});
+
+test("private fields are derived from schema annotations", () => {
+  assert.deepEqual(PRIVATE_FIELDS["note"], ["actor.id", "payload.tags", "payload.text"]);
+  assert.deepEqual(PRIVATE_FIELDS["game.start"], ["actor.id", "payload.umpires[].name"]);
+  assert.deepEqual(PRIVATE_FIELDS["ball_in_play"], ["actor.id", "payload.description", "payload.raw"]);
+  assert.deepEqual(PRIVATE_FIELDS["interference"], ["actor.id", "payload.description"]);
+  assert.deepEqual(PRIVATE_FIELDS["amendment"], ["actor.id", "payload.note"]);
+  assert.deepEqual(PRIVATE_FIELDS["pitch"], ["actor.id"]);
+  assert.deepEqual(Object.keys(PRIVATE_FIELDS).sort(), [...KNOWN_EVENT_TYPES].sort());
 });
