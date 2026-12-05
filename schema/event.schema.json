@@ -427,12 +427,24 @@
 
     "AmendmentPayload": {
       "type": "object",
+      "description": "Append-only correction of an earlier event. `targetId` identifies the amended event when present and is authoritative; `targetSeq` remains for compatibility. Consumers must enforce the cross-event rules in the README: the target exists in the same game, precedes the amendment, is not itself an amendment cycle, and `revisionOf` points into the same game.",
       "required": ["targetSeq", "reason"],
       "properties": {
-        "targetSeq": { "type": "integer", "minimum": 0 },
+        "targetSeq": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Position of the amended event in this game's log. Advisory when `targetId` is present."
+        },
+        "targetId": {
+          "$ref": "urn:olb:v1:common#/$defs/uuid",
+          "description": "UUIDv7 of the amended event. Authoritative over `targetSeq`; the target must exist in the same game and precede this amendment."
+        },
         "reason": { "type": "string", "enum": ["data_entry", "rule_misapplication", "official_scoring", "video_review", "other"] },
         "note": { "type": "string", "maxLength": 1000 },
-        "replacement": {}
+        "replacement": {
+          "type": "null",
+          "description": "Deprecated: producers send null here and it will be removed in a later major. To replace an event, append a corrected event whose envelope `revisionOf` names the event it supersedes."
+        }
       }
     },
 

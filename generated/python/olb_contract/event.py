@@ -20,13 +20,6 @@ class Reason(StrEnum):
     other = 'other'
 
 
-class AmendmentPayload(BaseModel):
-    targetSeq: int = Field(..., ge=0)
-    reason: Reason
-    note: str | None = Field(None, max_length=1000)
-    replacement: Any | None = None
-
-
 class Role(StrEnum):
     assist = 'assist'
     putout = 'putout'
@@ -290,6 +283,25 @@ class Uuid(RootModel[str]):
         ...,
         description='UUIDv7: time-ordered, lowercase, RFC 9562. v4 identifiers are rejected on purpose so that the log stays sortable by creation time.',
         pattern='^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$',
+    )
+
+
+class AmendmentPayload(BaseModel):
+    """
+    Append-only correction of an earlier event. `targetId` identifies the amended event when present and is authoritative; `targetSeq` remains for compatibility. Consumers must enforce the cross-event rules in the README: the target exists in the same game, precedes the amendment, is not itself an amendment cycle, and `revisionOf` points into the same game.
+    """
+
+    targetSeq: int = Field(
+        ...,
+        description="Position of the amended event in this game's log. Advisory when `targetId` is present.",
+        ge=0,
+    )
+    targetId: Uuid | None = None
+    reason: Reason
+    note: str | None = Field(None, max_length=1000)
+    replacement: None = Field(
+        None,
+        description='Deprecated: producers send null here and it will be removed in a later major. To replace an event, append a corrected event whose envelope `revisionOf` names the event it supersedes.',
     )
 
 

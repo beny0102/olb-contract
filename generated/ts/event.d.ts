@@ -999,11 +999,21 @@ export interface DiscrepancyPayload {
   resolution?: string;
   [k: string]: unknown;
 }
+/**
+ * Append-only correction of an earlier event. `targetId` identifies the amended event when present and is authoritative; `targetSeq` remains for compatibility. Consumers must enforce the cross-event rules in the README: the target exists in the same game, precedes the amendment, is not itself an amendment cycle, and `revisionOf` points into the same game.
+ */
 export interface AmendmentPayload {
+  /**
+   * Position of the amended event in this game's log. Advisory when `targetId` is present.
+   */
   targetSeq: number;
+  targetId?: Uuid;
   reason: "data_entry" | "rule_misapplication" | "official_scoring" | "video_review" | "other";
   note?: string;
-  replacement?: unknown;
+  /**
+   * Deprecated: producers send null here and it will be removed in a later major. To replace an event, append a corrected event whose envelope `revisionOf` names the event it supersedes.
+   */
+  replacement?: null;
   [k: string]: unknown;
 }
 export interface NotePayload {

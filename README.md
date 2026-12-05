@@ -12,7 +12,7 @@ Every component of the platform — scorekeeper app, league API, vision worker, 
 | --- | --- | --- |
 | `event` | `olb.event/1` | One entry in a game's append-only event log |
 | `track` | `olb.track/1` | Spatial telemetry for one object over one time window |
-| `realtime` | — | WebSocket envelope: subscribe, snapshot, delta, heartbeat, bye |
+| `realtime` | `text/event-stream` | Server-sent frames of a live game: `snapshot`, `state`, `heartbeat` |
 | `common` | — | Shared value objects: UUIDv7, timestamps, vectors, game state |
 
 ### Event types
@@ -37,6 +37,26 @@ A `game.end` with `reason: "shortened"` is a final game that ended before the re
 The game state projection carries the optional `lineups`, `batter`, `pitcher`,
 `pitchCounts` and `rules` fields. They are additive: a log without them folds
 exactly as it did at `0.1.0`.
+
+### Amendments and corrections
+
+An amendment corrects an earlier event without mutating the log. Producers
+SHOULD send `payload.targetId`; when present it is authoritative and
+`payload.targetSeq` is only a compatibility cursor. A consumer that enforces
+the log must reject an amendment that breaks any of these rules:
+
+- the target event exists in the **same game** and precedes the amendment in
+  `seq` order;
+- the target is not itself an amendment — amendments do not amend amendments,
+  so a cycle cannot form;
+- envelope `revisionOf`, when present, names an event in the **same game** that
+  precedes the correction, and a chain of `revisionOf` references never cycles.
+
+`payload.replacement` is deprecated and only accepts `null`; it will be
+removed in a later major. To replace an event, append the corrected event with
+envelope `revisionOf` set to the event it supersedes. A superseded or voided
+event is skipped by the fold, but its `seq` still counts: `lastSeq` is the
+highest entry ever appended, not the highest entry applied.
 
 Three properties are deliberate and worth knowing before you use it:
 

@@ -356,6 +356,7 @@
   "$defs": {
     "AmendmentPayload": {
       "type": "object",
+      "description": "Append-only correction of an earlier event. `targetId` identifies the amended event when present and is authoritative; `targetSeq` remains for compatibility. Consumers must enforce the cross-event rules in the README: the target exists in the same game, precedes the amendment, is not itself an amendment cycle, and `revisionOf` points into the same game.",
       "required": [
         "targetSeq",
         "reason"
@@ -363,7 +364,11 @@
       "properties": {
         "targetSeq": {
           "type": "integer",
-          "minimum": 0
+          "minimum": 0,
+          "description": "Position of the amended event in this game's log. Advisory when `targetId` is present."
+        },
+        "targetId": {
+          "$ref": "#/$defs/uuid"
         },
         "reason": {
           "type": "string",
@@ -379,7 +384,10 @@
           "type": "string",
           "maxLength": 1000
         },
-        "replacement": {}
+        "replacement": {
+          "type": "null",
+          "description": "Deprecated: producers send null here and it will be removed in a later major. To replace an event, append a corrected event whose envelope `revisionOf` names the event it supersedes."
+        }
       }
     },
     "BallInPlayPayload": {
