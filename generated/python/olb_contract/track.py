@@ -7,12 +7,16 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import AwareDatetime, BaseModel, Field, RootModel
 
 
 class Kind(StrEnum):
+    """
+    Only `pitch` is defined and consumed in v1. `batted_ball`, `player` and `bat` are reserved names; a producer must not emit them until a later minor defines their semantics.
+    """
+
     pitch = 'pitch'
     batted_ball = 'batted_ball'
     player = 'player'
@@ -36,6 +40,10 @@ class Type(StrEnum):
 
 
 class Quality(BaseModel):
+    """
+    Fit quality. Required when `source` is `vision`; optional for `sim` and `import`, whose samples are exact or externally validated.
+    """
+
     rms: float = Field(..., description='RMS of the trajectory fit, in metres.', ge=0.0)
     inliers: int = Field(..., ge=0)
     cameras: int = Field(..., ge=1, le=8)
@@ -112,17 +120,51 @@ class Clock(BaseModel):
 
 
 class Sample(BaseModel):
-    t: float = Field(..., description='Seconds since the clock epoch.')
+    t: float = Field(
+        ...,
+        description="Seconds since the clock epoch. Non-negative and strictly greater than the previous sample's `t`.",
+        ge=0.0,
+    )
     p: Vec3
     sigma: NonNegativeVec3
 
 
 class Fit(BaseModel):
     """
-    Derived summary of the samples. Absent when the raw samples are insufficient to fit.
+    Derived summary of the samples. Absent when the raw samples are insufficient to fit. `algorithm` names the fitting algorithm; it is distinct from the top-level `model`, which identifies the producer.
     """
 
-    model: str = Field(..., max_length=60)
+    algorithm: Any
+    model: str | None = Field(
+        None,
+        deprecated=True,
+        description='Deprecated alias of `algorithm`, kept for 0.2 producers. Consumers read `algorithm` first and fall back to `model`; a later major removes this field.',
+        max_length=60,
+    )
+    release: Vec3 | None = None
+    plate: Vec3 | None = None
+    speedMph: float | None = Field(None, gt=0.0, le=120.0)
+    spinRpm: float | None = Field(None, ge=0.0, le=6000.0)
+    breakIn: float | None = Field(
+        None, description='Horizontal break in metres, positive toward first base.'
+    )
+    breakVert: float | None = Field(
+        None,
+        description='Vertical break in metres, positive upward, relative to a gravity-only path.',
+    )
+
+
+class Fit1(BaseModel):
+    """
+    Derived summary of the samples. Absent when the raw samples are insufficient to fit. `algorithm` names the fitting algorithm; it is distinct from the top-level `model`, which identifies the producer.
+    """
+
+    algorithm: str | None = Field(
+        None,
+        description='Fitting algorithm, e.g. `constant-accel-v1`. Preferred over the deprecated `model` alias.',
+        max_length=60,
+    )
+    model: Any
     release: Vec3 | None = None
     plate: Vec3 | None = None
     speedMph: float | None = Field(None, gt=0.0, le=120.0)
@@ -147,13 +189,16 @@ class Model(BaseModel):
 
 class Track(BaseModel):
     """
-    Spatial telemetry for one object over one contiguous time window. Tracks are referenced by events and never rewrite them. Only the pitch kind is in scope for v1.
+    Spatial telemetry for one object over one contiguous time window. Tracks are referenced by events and never rewrite them. Only the `pitch` kind is in scope for v1; the other `kind` values are reserved vocabulary and must not be produced yet.
     """
 
     contract: Literal['olb.track/1']
     id: Uuid
     gameId: Uuid
-    kind: Kind
+    kind: Kind = Field(
+        ...,
+        description='Only `pitch` is defined and consumed in v1. `batted_ball`, `player` and `bat` are reserved names; a producer must not emit them until a later minor defines their semantics.',
+    )
     source: Source = Field(
         ...,
         description='Tracks cannot claim human provenance: a human does not produce samples.',
@@ -167,13 +212,21 @@ class Track(BaseModel):
         description='`field` means the canonical coordinate system. `camera:<id>` means uncalibrated 2D image coordinates.',
         pattern='^(field|camera:[a-z0-9-]{1,32})$',
     )
-    samples: list[Sample] = Field(..., max_length=20000, min_length=1)
-    fit: Fit | None = Field(
+    samples: list[Sample] = Field(
+        ...,
+        description='Samples in acquisition order. `t` must be strictly increasing across the array; the schema enforces the non-negative lower bound and monotonicity is a producer obligation.',
+        max_length=20000,
+        min_length=1,
+    )
+    fit: Fit | Fit1 | None = Field(
         None,
-        description='Derived summary of the samples. Absent when the raw samples are insufficient to fit.',
+        description='Derived summary of the samples. Absent when the raw samples are insufficient to fit. `algorithm` names the fitting algorithm; it is distinct from the top-level `model`, which identifies the producer.',
     )
     model: Model = Field(
         ...,
         description='Producer identification. Required so that a bad model version is traceable.',
     )
-    quality: Quality
+    quality: Quality | None = Field(
+        None,
+        description='Fit quality. Required when `source` is `vision`; optional for `sim` and `import`, whose samples are exact or externally validated.',
+    )

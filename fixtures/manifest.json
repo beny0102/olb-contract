@@ -13,6 +13,7 @@
     { "file": "event-placed-runner.json", "schema": "event" },
     { "file": "event-ejection.json", "schema": "event" },
     { "file": "track-pitch-vision.json", "schema": "track" },
+    { "file": "track-pitch-sim.json", "schema": "track" },
     { "file": "realtime-snapshot.json", "schema": "realtime" },
     { "file": "realtime-state.json", "schema": "realtime" },
     { "file": "realtime-heartbeat.json", "schema": "realtime" }
@@ -21,6 +22,8 @@
     { "file": "event-bad-pitch-call.json", "schema": "event" },
     { "file": "event-placed-from-base.json", "schema": "event" },
     { "file": "track-missing-sigma.json", "schema": "track" },
+    { "file": "track-negative-time.json", "schema": "track" },
+    { "file": "track-vision-no-quality.json", "schema": "track" },
     { "file": "realtime-unknown-type.json", "schema": "realtime" },
     { "file": "realtime-state-missing-lastseq.json", "schema": "realtime" }
   ],

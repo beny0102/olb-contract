@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:olb:v1:track",
   "title": "Track",
-  "description": "Spatial telemetry for one object over one contiguous time window. Tracks are referenced by events and never rewrite them. Only the pitch kind is in scope for v1.",
+  "description": "Spatial telemetry for one object over one contiguous time window. Tracks are referenced by events and never rewrite them. Only the `pitch` kind is in scope for v1; the other `kind` values are reserved vocabulary and must not be produced yet.",
   "type": "object",
   "required": [
     "contract",
@@ -13,8 +13,29 @@
     "clock",
     "frame",
     "samples",
-    "model",
-    "quality"
+    "model"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source": {
+            "const": "vision"
+          }
+        },
+        "required": [
+          "source"
+        ]
+      },
+      "then": {
+        "required": [
+          "quality"
+        ],
+        "properties": {
+          "quality": true
+        }
+      }
+    }
   ],
   "properties": {
     "contract": {
@@ -34,7 +55,8 @@
         "batted_ball",
         "player",
         "bat"
-      ]
+      ],
+      "description": "Only `pitch` is defined and consumed in v1. `batted_ball`, `player` and `bat` are reserved names; a producer must not emit them until a later minor defines their semantics."
     },
     "source": {
       "type": "string",
@@ -85,6 +107,7 @@
       "type": "array",
       "minItems": 1,
       "maxItems": 20000,
+      "description": "Samples in acquisition order. `t` must be strictly increasing across the array; the schema enforces the non-negative lower bound and monotonicity is a producer obligation.",
       "items": {
         "type": "object",
         "required": [
@@ -95,7 +118,8 @@
         "properties": {
           "t": {
             "type": "number",
-            "description": "Seconds since the clock epoch."
+            "minimum": 0,
+            "description": "Seconds since the clock epoch. Non-negative and strictly greater than the previous sample's `t`."
           },
           "p": {
             "$ref": "#/$defs/vec3"
@@ -108,14 +132,36 @@
     },
     "fit": {
       "type": "object",
-      "description": "Derived summary of the samples. Absent when the raw samples are insufficient to fit.",
-      "required": [
-        "model"
+      "description": "Derived summary of the samples. Absent when the raw samples are insufficient to fit. `algorithm` names the fitting algorithm; it is distinct from the top-level `model`, which identifies the producer.",
+      "anyOf": [
+        {
+          "required": [
+            "algorithm"
+          ],
+          "properties": {
+            "algorithm": true
+          }
+        },
+        {
+          "required": [
+            "model"
+          ],
+          "properties": {
+            "model": true
+          }
+        }
       ],
       "properties": {
+        "algorithm": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "Fitting algorithm, e.g. `constant-accel-v1`. Preferred over the deprecated `model` alias."
+        },
         "model": {
           "type": "string",
-          "maxLength": 60
+          "maxLength": 60,
+          "deprecated": true,
+          "description": "Deprecated alias of `algorithm`, kept for 0.2 producers. Consumers read `algorithm` first and fall back to `model`; a later major removes this field."
         },
         "release": {
           "$ref": "#/$defs/vec3"
@@ -163,6 +209,7 @@
     },
     "quality": {
       "type": "object",
+      "description": "Fit quality. Required when `source` is `vision`; optional for `sim` and `import`, whose samples are exact or externally validated.",
       "required": [
         "rms",
         "inliers",
