@@ -4,7 +4,15 @@ import pathlib
 import pytest
 from jsonschema import Draft202012Validator, FormatChecker
 
-from olb_contract import load_schema, parse_event, validate
+from olb_contract import (
+    KNOWN_EVENT_TYPES,
+    UnknownEventTypeError,
+    is_known_event_type,
+    load_schema,
+    parse_any_event,
+    parse_event,
+    validate,
+)
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "fixtures"
@@ -51,3 +59,30 @@ def test_validate_raises_on_bad_document():
     document = read("fixtures/invalid/event-bad-pitch-call.json")
     with pytest.raises(Exception):
         validate(document, "event")
+
+
+def test_known_event_types():
+    assert len(KNOWN_EVENT_TYPES) == 15
+    assert "game.start" in KNOWN_EVENT_TYPES
+    assert is_known_event_type("pitch")
+    assert not is_known_event_type("statcast.measurement")
+    assert not is_known_event_type(None)
+
+
+def test_unknown_type_parses_only_through_parse_any_event():
+    document = read("fixtures/forward/event-unknown-type.json")
+    validate(document, "event")
+    event = parse_any_event(document)
+    assert event.type == "statcast.measurement"
+    assert event.payload["spinRate"] == 2310
+    with pytest.raises(UnknownEventTypeError) as raised:
+        parse_event(document)
+    assert raised.value.event.type == "statcast.measurement"
+    assert raised.value.event.payload["spinRate"] == 2310
+
+
+def test_invalid_event_is_rejected_even_for_an_unknown_type():
+    document = read("fixtures/forward/event-unknown-type.json")
+    del document["actor"]
+    with pytest.raises(Exception):
+        parse_any_event(document)

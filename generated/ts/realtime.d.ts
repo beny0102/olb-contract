@@ -19,7 +19,7 @@ export type TeamSide = "home" | "away";
  */
 export type FieldingPosition = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "DH" | "PH" | "PR";
 /**
- * One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+ * One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
  */
 export type Event =
   | GameStartEvent
@@ -36,7 +36,8 @@ export type Event =
   | InterferenceEvent
   | EjectionEvent
   | GameSuspendEvent
-  | GameResumeEvent;
+  | GameResumeEvent
+  | UnknownEvent;
 export type GameStartEvent = Event__Envelope & {
   type: "game.start";
   payload: Event__GameStartPayload;
@@ -130,6 +131,19 @@ export type GameSuspendEvent = Event__Envelope & {
 export type GameResumeEvent = Event__Envelope & {
   type: "game.resume";
   payload: Event__GameResumePayload;
+  [k: string]: unknown;
+};
+/**
+ * An event whose `type` this version does not know. The envelope is still validated and the payload must be an object, but no payload field is interpreted. Consumers must skip it when folding state, log it, and keep it in the log. This is how a later minor version adds event types without breaking an older reader.
+ */
+export type UnknownEvent = Event__Envelope & {
+  /**
+   * Lowercase dot-separated event name. Known types are excluded so that they are never validated as opaque events.
+   */
+  type: string;
+  payload: {
+    [k: string]: unknown;
+  };
   [k: string]: unknown;
 };
 

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:olb:v1:event",
   "title": "Event",
-  "description": "One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.",
+  "description": "One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.",
   "oneOf": [
     {
       "title": "GameStartEvent",
@@ -348,6 +348,9 @@
           ]
         }
       ]
+    },
+    {
+      "$ref": "#/$defs/UnknownEvent"
     }
   ],
   "$defs": {
@@ -1040,6 +1043,52 @@
           "description": "Marks a re-entry into the same batting slot. Complements reason `reentry`."
         }
       }
+    },
+    "UnknownEvent": {
+      "title": "UnknownEvent",
+      "description": "An event whose `type` this version does not know. The envelope is still validated and the payload must be an object, but no payload field is interpreted. Consumers must skip it when folding state, log it, and keep it in the log. This is how a later minor version adds event types without breaking an older reader.",
+      "allOf": [
+        {
+          "$ref": "#/$defs/Envelope"
+        },
+        {
+          "type": "object",
+          "required": [
+            "type",
+            "payload"
+          ],
+          "properties": {
+            "type": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$",
+              "not": {
+                "enum": [
+                  "game.start",
+                  "game.end",
+                  "lineup.set",
+                  "substitution",
+                  "pitch",
+                  "ball_in_play",
+                  "runner",
+                  "inning.end",
+                  "discrepancy",
+                  "amendment",
+                  "note",
+                  "interference",
+                  "ejection",
+                  "game.suspend",
+                  "game.resume"
+                ]
+              },
+              "description": "Lowercase dot-separated event name. Known types are excluded so that they are never validated as opaque events."
+            },
+            "payload": {
+              "type": "object"
+            }
+          }
+        }
+      ]
     },
     "actor": {
       "type": "object",

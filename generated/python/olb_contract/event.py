@@ -452,9 +452,23 @@ class SubstitutionPayload(BaseModel):
     )
 
 
+class UnknownEvent(Envelope):
+    """
+    An event whose `type` this version does not know. The envelope is still validated and the payload must be an object, but no payload field is interpreted. Consumers must skip it when folding state, log it, and keep it in the log. This is how a later minor version adds event types without breaking an older reader.
+    """
+
+    type: str = Field(
+        ...,
+        description='Lowercase dot-separated event name. Known types are excluded so that they are never validated as opaque events.',
+        max_length=64,
+        pattern='^[a-z][a-z0-9_]*(\\.[a-z][a-z0-9_]*)*$',
+    )
+    payload: dict[str, Any]
+
+
 class GameStartEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['game.start']
@@ -463,7 +477,7 @@ class GameStartEvent(Envelope):
 
 class GameEndEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['game.end']
@@ -472,7 +486,7 @@ class GameEndEvent(Envelope):
 
 class LineupSetEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['lineup.set']
@@ -481,7 +495,7 @@ class LineupSetEvent(Envelope):
 
 class SubstitutionEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['substitution']
@@ -490,7 +504,7 @@ class SubstitutionEvent(Envelope):
 
 class PitchEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['pitch']
@@ -499,7 +513,7 @@ class PitchEvent(Envelope):
 
 class BallInPlayEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['ball_in_play']
@@ -508,7 +522,7 @@ class BallInPlayEvent(Envelope):
 
 class RunnerEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['runner']
@@ -517,7 +531,7 @@ class RunnerEvent(Envelope):
 
 class InningEndEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['inning.end']
@@ -526,7 +540,7 @@ class InningEndEvent(Envelope):
 
 class DiscrepancyEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['discrepancy']
@@ -535,7 +549,7 @@ class DiscrepancyEvent(Envelope):
 
 class AmendmentEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['amendment']
@@ -544,7 +558,7 @@ class AmendmentEvent(Envelope):
 
 class NoteEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['note']
@@ -553,7 +567,7 @@ class NoteEvent(Envelope):
 
 class InterferenceEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['interference']
@@ -562,7 +576,7 @@ class InterferenceEvent(Envelope):
 
 class EjectionEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['ejection']
@@ -571,7 +585,7 @@ class EjectionEvent(Envelope):
 
 class GameSuspendEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['game.suspend']
@@ -580,7 +594,7 @@ class GameSuspendEvent(Envelope):
 
 class GameResumeEvent(Envelope):
     """
-    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.
+    One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.
     """
 
     type: Literal['game.resume']
@@ -604,6 +618,7 @@ class Event(
         | EjectionEvent
         | GameSuspendEvent
         | GameResumeEvent
+        | UnknownEvent
     ]
 ):
     root: (
@@ -622,8 +637,9 @@ class Event(
         | EjectionEvent
         | GameSuspendEvent
         | GameResumeEvent
+        | UnknownEvent
     ) = Field(
         ...,
-        description="One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch.",
+        description="One entry in a game's append-only event log. The union is discriminated by `type`; envelope fields are shared by every branch. A known `type` is validated strictly against its branch. An unknown `type` that follows the event name pattern is accepted as an envelope with an object payload, so a log written by a later minor version survives a read by an older consumer.",
         title='Event',
     )

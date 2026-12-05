@@ -1,0 +1,21 @@
+{
+  "contract": "olb.event/1",
+  "id": "0192f3a1-7c2e-7c45-9a3f-2b1d4e5f6a99",
+  "gameId": "0192f3a0-5b11-7a02-8f3c-1c9d2e3f4a50",
+  "seq": 900,
+  "occurredAt": "2026-05-01T18:10:00.000Z",
+  "recordedAt": "2026-05-01T18:10:00.120Z",
+  "source": "import",
+  "actor": {
+    "kind": "service",
+    "id": "statcast-ingest"
+  },
+  "confidence": 0.99,
+  "type": "statcast.measurement",
+  "payload": {
+    "pitchId": "abc-123",
+    "releaseSpeed": 96.4,
+    "spinRate": 2310,
+    "zone": 5
+  }
+}

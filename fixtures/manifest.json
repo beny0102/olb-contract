@@ -23,6 +23,7 @@
     { "file": "realtime-unknown-type.json", "schema": "realtime" }
   ],
   "forward": [
-    { "file": "event-future-field.json", "schema": "event" }
+    { "file": "event-future-field.json", "schema": "event" },
+    { "file": "event-unknown-type.json", "schema": "event" }
   ]
 }
