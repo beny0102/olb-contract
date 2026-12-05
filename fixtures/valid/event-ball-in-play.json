@@ -13,11 +13,14 @@
     "batter": "0192f3a2-0001-7000-8000-000000000001",
     "code": "D7/L",
     "description": "Double to left, line drive",
-    "fielders": [
-      { "player": "0192f3a2-0003-7000-8000-000000000021", "position": "7", "role": "putout" }
-    ],
-    "runsBattedIn": 1,
+    "runsBattedIn": 0,
     "runnersAdvanced": [
+      {
+        "player": "0192f3a2-0001-7000-8000-000000000001",
+        "from": "B",
+        "to": "2",
+        "on": "hit"
+      },
       {
         "player": "0192f3a2-0002-7000-8000-000000000011",
         "from": "1",

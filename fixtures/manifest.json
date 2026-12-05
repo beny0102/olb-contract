@@ -1,6 +1,8 @@
 {
   "comment": "Every fixture is validated in CI. `valid` must match; `invalid` must be rejected; `forward` must match, proving that unknown fields from a newer producer are accepted (whitepaper 5.8, rule 4).",
   "valid": [
+    { "file": "event-game-start.json", "schema": "event" },
+    { "file": "event-lineup-set.json", "schema": "event" },
     { "file": "event-pitch-human.json", "schema": "event" },
     { "file": "event-ball-in-play.json", "schema": "event" },
     { "file": "event-inning-end.json", "schema": "event" },
@@ -12,6 +14,9 @@
     { "file": "event-game-end-shortened.json", "schema": "event" },
     { "file": "event-placed-runner.json", "schema": "event" },
     { "file": "event-ejection.json", "schema": "event" },
+    { "file": "event-discrepancy.json", "schema": "event" },
+    { "file": "event-amendment.json", "schema": "event" },
+    { "file": "event-note.json", "schema": "event" },
     { "file": "track-pitch-vision.json", "schema": "track" },
     { "file": "track-pitch-sim.json", "schema": "track" },
     { "file": "realtime-snapshot.json", "schema": "realtime" },
@@ -22,6 +27,8 @@
     { "file": "event-bad-pitch-call.json", "schema": "event" },
     { "file": "event-placed-from-base.json", "schema": "event" },
     { "file": "event-discrepancy-resolved-no-resolution.json", "schema": "event" },
+    { "file": "event-amendment-replacement-not-null.json", "schema": "event" },
+    { "file": "event-amendment-bad-target-id.json", "schema": "event" },
     { "file": "track-missing-sigma.json", "schema": "track" },
     { "file": "track-negative-time.json", "schema": "track" },
     { "file": "track-vision-no-quality.json", "schema": "track" },

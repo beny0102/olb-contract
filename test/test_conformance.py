@@ -48,6 +48,17 @@ def test_accepts_forward_compatible_fixture(entry):
     assert not list(VALIDATORS[entry["schema"]].iter_errors(document))
 
 
+def test_event_fixtures_use_unique_ids_and_per_game_seqs():
+    events = [
+        read(f"fixtures/{directory}/{entry['file']}")
+        for directory in ("valid", "forward")
+        for entry in MANIFEST[directory]
+        if entry["schema"] == "event"
+    ]
+    assert len({event["id"] for event in events}) == len(events)
+    assert len({(event["gameId"], event["seq"]) for event in events}) == len(events)
+
+
 def test_typed_models_match_the_bundled_schemas():
     document = read("fixtures/valid/event-pitch-human.json")
     event = parse_event(document)

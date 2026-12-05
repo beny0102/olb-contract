@@ -1,0 +1,17 @@
+{
+  "contract": "olb.event/1",
+  "id": "0192f3a1-7c2e-7c4c-9a3f-2b1d4e5f6a95",
+  "gameId": "0192f3a0-5b11-7a02-8f3c-1c9d2e3f4a50",
+  "seq": 165,
+  "occurredAt": "2026-04-12T00:55:00.000Z",
+  "recordedAt": "2026-04-12T00:55:02.000Z",
+  "type": "amendment",
+  "source": "human",
+  "actor": { "kind": "user", "id": "reviewer-2" },
+  "payload": {
+    "targetSeq": 148,
+    "targetId": "0192f3a1-7c2e-7c31-9a3f-2b1d4e5f6a71",
+    "reason": "official_scoring",
+    "replacement": { "type": "pitch" }
+  }
+}

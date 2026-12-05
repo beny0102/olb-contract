@@ -1,0 +1,28 @@
+{
+  "contract": "olb.event/1",
+  "id": "0192f3a1-7c2e-7c31-9a3f-2b1d4e5f6a91",
+  "gameId": "0192f3a0-5b11-7a02-8f3c-1c9d2e3f4a50",
+  "seq": 102,
+  "occurredAt": "2026-04-11T23:31:00.000Z",
+  "recordedAt": "2026-04-11T23:31:02.000Z",
+  "type": "lineup.set",
+  "source": "human",
+  "confidence": 1.0,
+  "actor": { "kind": "user", "id": "usr_01HX" },
+  "payload": {
+    "team": "away",
+    "dh": true,
+    "pitcher": "0192f3a2-0002-7000-8000-000000000009",
+    "battingOrder": [
+      { "player": "0192f3a2-0002-7000-8000-000000000001", "position": "8" },
+      { "player": "0192f3a2-0002-7000-8000-000000000002", "position": "4" },
+      { "player": "0192f3a2-0002-7000-8000-000000000003", "position": "3" },
+      { "player": "0192f3a2-0002-7000-8000-000000000004", "position": "5" },
+      { "player": "0192f3a2-0002-7000-8000-000000000005", "position": "6" },
+      { "player": "0192f3a2-0002-7000-8000-000000000006", "position": "7" },
+      { "player": "0192f3a2-0002-7000-8000-000000000007", "position": "9" },
+      { "player": "0192f3a2-0002-7000-8000-000000000008", "position": "2" },
+      { "player": "0192f3a2-0002-7000-8000-000000000009", "position": "1" }
+    ]
+  }
+}

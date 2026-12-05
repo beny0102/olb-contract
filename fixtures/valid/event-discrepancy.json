@@ -1,0 +1,20 @@
+{
+  "contract": "olb.event/1",
+  "id": "0192f3a1-7c2e-7c49-9a3f-2b1d4e5f6a92",
+  "gameId": "0192f3a0-5b11-7a02-8f3c-1c9d2e3f4a50",
+  "seq": 162,
+  "occurredAt": "2026-04-12T00:40:00.000Z",
+  "recordedAt": "2026-04-12T00:40:03.000Z",
+  "type": "discrepancy",
+  "source": "human",
+  "confidence": 1.0,
+  "actor": { "kind": "user", "id": "reviewer-2" },
+  "payload": {
+    "targetSeq": 148,
+    "field": "payload.call",
+    "status": "resolved",
+    "humanValue": "S",
+    "machineValue": "B",
+    "resolution": "Video confirmed a swinging strike; the scorer's call stands."
+  }
+}

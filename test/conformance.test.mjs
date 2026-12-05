@@ -60,6 +60,14 @@ for (const { file, schema } of manifest.forward) {
   });
 }
 
+test("event fixtures use unique ids and per-game seqs", () => {
+  const events = [...manifest.valid, ...manifest.forward]
+    .filter((entry) => entry.schema === "event")
+    .map((entry) => readJson(`fixtures/${manifest.valid.includes(entry) ? "valid" : "forward"}/${entry.file}`));
+  assert.equal(new Set(events.map((event) => event.id)).size, events.length);
+  assert.equal(new Set(events.map((event) => `${event.gameId}:${event.seq}`)).size, events.length);
+});
+
 test("rejects an event whose contract version is unknown", () => {
   const document = readJson("fixtures/valid/event-pitch-human.json");
   document.contract = "olb.event/2";
