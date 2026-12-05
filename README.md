@@ -4,7 +4,7 @@
 
 Every component of the platform — scorekeeper app, league API, vision worker, simulator, viewer — speaks this schema and nothing else. It is the only compatibility surface in the project, which is why it is versioned, published and tested on its own.
 
-> Status: `0.3.0`, alpha. The shapes are stable enough to build against; field-level details may still change before `1.0.0`.
+> Status: `0.4.0`, alpha. The shapes are stable enough to build against; field-level details may still change before `1.0.0`.
 
 ## What is in the box
 
@@ -181,6 +181,77 @@ fields they do not recognise, without closing the stream or clearing the
 board. There are no client-to-server frames: a reconnect is a new request and
 the server starts it with a fresh `snapshot`.
 
+## Shared baseball domain
+
+`@olb/contract/domain` is the single pure-TypeScript implementation of the
+baseball rules shared by the league API and the web scorer. It has no runtime
+dependencies and uses no Node or DOM APIs, so the same code runs in NestJS on
+Node ESM and in a Next.js browser bundle. The sources live in `domain/src/`
+and are compiled to `dist/domain/` (ESM plus declarations, committed like the
+generated contract output).
+
+```ts
+import {
+  appliedEvents,
+  foldGame,
+  boxScore,
+  linescore,
+  rulesFor,
+  finishEligibility,
+  finishError,
+  seasonStats,
+  standings,
+} from "@olb/contract/domain";
+```
+
+- `appliedEvents(events)` returns the applied entries in ascending order after
+  resolving `revisionOf` and voiding amendments. Resolution considers later
+  entries first: `targetId` is authoritative; `targetSeq` is the fallback.
+  A revision that is later voided stops suppressing its target, and a later
+  event can never hide an earlier one.
+- `foldGame(events, options?)` returns the contract-compatible `GameState`:
+  status, inning, half, outs, count, bases, score, batting team, last sequence,
+  lineups, batter, pitcher, pitch counts and raw rules. Additive fields are
+  `plateAppearances`, `runsThisHalf`, `ignoredEvents` and `linescore`.
+  Batters rotate through the full 9–12 player lineup, the batter destination
+  comes from `runnersAdvanced` or the outcome code, and `inning.end` records
+  the runs the fold counted. Unknown event types are skipped and counted. When
+  `options.from` is supplied, pass only the suffix that has not been folded;
+  a correction that targets the prefix needs a full fold from the start.
+- `boxScore(events, options?)` returns batting and pitching lines keyed by
+  player id. It is **unofficial**: earned runs, fielding averages and W/L/S
+  decisions are out of scope; team errors are a play-by-play total. Every
+  lineup player appears, even without a roster name.
+- `linescore(events | state)` is the single derivation used by the viewer,
+  the box score and the state. It pads closed innings to regulation.
+- `seasonStats(games)` aggregates the same per-game box lines, so league
+  totals cannot disagree with a box score.
+- `standings(games)` keeps the API result shape: terminal games only, forfeits
+  use the official score, ties count runs but no W/L.
+- `rulesFor(events)` normalizes `game.start.payload.rules` with the documented
+  defaults (nine innings, no mercy, extra innings on, five-inning minimum).
+  `finishEligibility`, `finishError` and `validateFinish` enforce regulation,
+  walk-off, extra-inning, shortened and mercy rules, including a configured
+  seven-inning game.
+- `validateInningEnd` and `validateGameEnd` are the writer-side checks: an
+  `inning.end` payload must agree with the projection, and a non-forfeit
+  `game.end` final score must equal the score derived from the plays.
+- Scorer helpers (`countPlateAppearances`, `currentBatter`, `outsAdded`,
+  `nextPitchNumber`, `undoTargets`) are pure domain functions for the web
+  scorekeeper.
+
+Golden fixtures in `fixtures/games/` exercise two real event logs and the edge
+cases: 10–12 player lineups, derived batter destinations, home runs with and
+without advances, forced runs, runner scores, amendment chains, inconsistent
+payloads, walk-offs, extra innings, shortened and mercy results, forfeits,
+suspension/resume and unknown event types.
+
+Python gets no domain port on purpose. The Python package is the schema and
+validation surface; the projections are consumed by the TypeScript API and
+web app. A second implementation would recreate the divergence this phase
+removes, so a future Python consumer should call the API or port these
+fixtures with identical semantics.
+
 ## Install
 
 ```bash
@@ -253,6 +324,7 @@ schema/*.schema.json          ← the only files edited by hand
 dist/schema/*.schema.json     self-contained schemas (external $refs inlined)
 generated/ts/*.d.ts           TypeScript types
 generated/python/**/*.py      Pydantic models
+dist/domain/**                shared baseball domain (ESM + declarations)
 ```
 
 Generated output is **committed**. CI rebuilds it and fails on any diff, so the published types cannot drift from the schemas. See [ADR 0002](https://github.com/beny0102/olb/blob/main/docs/adr/0002-repository-topology.md) for why this repository exists separately.
@@ -277,6 +349,7 @@ npm run check      # build + fail if generated output is stale
 | `valid/` | Must be accepted |
 | `invalid/` | Must be rejected, for the stated reason |
 | `forward/` | Produced by a later minor version; must still be accepted |
+| `games/` | Golden event logs with expected state, linescore, box score and finish results |
 
 If your scorer, tracker or viewer passes the same fixtures, it is compatible with the contract — as a test result, not a claim.
 

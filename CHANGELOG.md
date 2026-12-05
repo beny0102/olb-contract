@@ -6,6 +6,71 @@ All notable changes to this package are documented here. The format follows
 minor release may correct a surface that was specified but never implemented;
 such a correction is called out explicitly.
 
+## [0.4.0] - 2026-12-05
+
+The wire contract does not change: events stay `olb.event/1`, tracks stay
+`olb.track/1`, and the schemas are untouched. The minor bump is for the new
+`@olb/contract/domain` subpath export.
+
+### Added
+
+- `@olb/contract/domain`, a pure-TypeScript baseball domain compiled to
+  `dist/domain/` (ESM plus declarations). It has no Node or DOM APIs and no
+  runtime dependency beyond the package's own types, so the NestJS API and the
+  Next.js scorer can run the same code. Main exports: `appliedEvents`,
+  `foldGame`, `boxScore`, `linescore`, `seasonStats`, `standings`, `rulesFor`,
+  `finishEligibility`, `finishError`, `validateInningEnd`, `validateGameEnd`,
+  and the scorer helpers `countPlateAppearances`, `currentBatter`, `outsAdded`,
+  `nextPitchNumber` and `undoTargets`.
+- `fixtures/games/`: golden fixtures with two real event logs and edge cases
+  (lineups of 9–12, derived batter destinations, home runs, forced runs,
+  runner scores, amendment chains, inconsistent payloads, walk-offs, extra
+  innings, shortened and mercy results, forfeits, suspension/resume, unknown
+  event types). They are run with `npm test` against the compiled domain.
+- `typescript` 5.9.3 as a dev dependency, matching both consumers.
+
+### Changed
+
+- The shared domain is the single implementation of the state fold, linescore,
+  box score, season stats, standings, rules and finish rules. The API and web
+  local copies are now adoption debt, not independent references.
+- The domain preserves the API `GameState` field set and adds the additive
+  fields `plateAppearances`, `runsThisHalf`, `ignoredEvents` and `linescore`.
+- `boxScore` is explicitly unofficial: earned runs, fielding averages and W/L/S
+  decisions remain out of scope; team errors are a play-by-play total, not a
+  fielding line. Players are keyed by id and never dropped for a missing
+  roster name (AUD-DOM-09, AUD-DOM-10).
+
+### Fixed
+
+- Batting rotation advances after every completed plate appearance and uses
+  the lineup length (9–12) instead of a fixed modulo nine
+  (AUD-DOM-01, AUD-CON-09).
+- A batter missing from `runnersAdvanced` is placed from the outcome code
+  (AUD-CON-04).
+- `inning.end` is validated against the projection's inning, half and counted
+  runs; the fold records the counted runs (AUD-DOM-02).
+- `game.end` derives the score from plays for every reason except `forfeit`,
+  which carries the official score; mismatches are rejected (AUD-DOM-03).
+- `game.resume` is accepted only from `suspended` (AUD-CON-08).
+- Revision and amendment resolution restores a target when its revision is
+  later voided, handles chains and never lets a later event hide an earlier
+  one (AUD-DOM-08).
+- Finish eligibility respects regulation, walk-off, extra innings, shortened,
+  mercy and configured innings instead of hardcoded nine/five (AUD-DOM-04).
+- Season stats aggregate the box lines, so automatic home runs, forced runs,
+  `runner` scores and intentional walks at any count are credited
+  (AUD-DOM-05).
+- One linescore derivation serves state, box score and viewer (AUD-DOM-07).
+- Unknown event types are counted in `ignoredEvents` instead of disappearing
+  silently (AUD-DOM-11).
+
+### Notes
+
+- Python gets no domain port. Its package remains the schema and validation
+  surface; a second projection implementation would recreate the divergence
+  this release removes.
+
 ## [0.3.0] - 2026-12-05
 
 The wire media types do not change: events stay `olb.event/1`, tracks stay
@@ -90,5 +155,6 @@ still validates.
 
 The event media type stayed `olb.event/1`; all additions were optional.
 
+[0.4.0]: https://github.com/beny0102/olb-contract/compare/v0.3.0...v0.4.0
 [0.3.0]: https://github.com/beny0102/olb-contract/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/beny0102/olb-contract/releases/tag/v0.2.0
