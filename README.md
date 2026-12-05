@@ -42,8 +42,14 @@ exactly as it did at `0.1.0`.
 
 An amendment corrects an earlier event without mutating the log. Producers
 SHOULD send `payload.targetId`; when present it is authoritative and
-`payload.targetSeq` is only a compatibility cursor. A consumer that enforces
-the log must reject an amendment that breaks any of these rules:
+`payload.targetSeq` is only a compatibility cursor. An offline producer that
+knows only its local sequence may send a `targetSeq` that differs from the
+target's `seq` in the authoritative log. A log-enforcing consumer MUST resolve
+the target by `targetId`, SHOULD rewrite `targetSeq` to the target's actual
+`seq` before storing, and MUST NOT reject the amendment for the mismatch.
+Readers that fold the log void by `targetId` when present, otherwise by
+`targetSeq`. An enforcing consumer must also reject an amendment that breaks
+any of these rules:
 
 - the target event exists in the **same game** and precedes the amendment in
   `seq` order;

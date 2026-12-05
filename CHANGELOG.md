@@ -21,8 +21,12 @@ still validates.
   `UnknownEvent`, `parse_any_event`, `is_known_event_type`,
   `KNOWN_EVENT_TYPES` and `UnknownEventTypeError`.
 - `amendment.payload.targetId`: the UUIDv7 of the amended event. When present
-  it is authoritative and `targetSeq` is a compatibility cursor. README defines
-  the cross-game and ordering rules consumers must enforce.
+  it is authoritative and `targetSeq` is a compatibility cursor. An offline
+  producer may send a `targetSeq` that differs from the authoritative log; the
+  API resolves by `targetId`, rewrites `targetSeq` to the target's actual `seq`
+  before storing, and does not reject the mismatch. Folds void by `targetId`
+  when present, otherwise by `targetSeq`. README defines the cross-game and
+  ordering rules consumers must enforce.
 - `game.start.payload.home` and `away` team descriptors (`name`, optional
   `teamSeasonId`).
 - `x-olb-private` annotations on free-text schema properties, and generated
