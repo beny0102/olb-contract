@@ -1,0 +1,3787 @@
+{
+  "name": "walkoff-bottom-9",
+  "description": "Walk-off: scoreless through eight, then a home run in the bottom of the ninth wins it. Completion is allowed once the home side leads in the bottom of the ninth.",
+  "events": [
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700229",
+      "seq": 1,
+      "type": "game.start",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "home": {
+          "name": "Home"
+        },
+        "away": {
+          "name": "Away"
+        }
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700230",
+      "seq": 2,
+      "type": "lineup.set",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "team": "away",
+        "battingOrder": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001001",
+            "position": "2"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001002",
+            "position": "3"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001003",
+            "position": "4"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001004",
+            "position": "5"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "position": "6"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001006",
+            "position": "7"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001007",
+            "position": "8"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001008",
+            "position": "9"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001009",
+            "position": "1"
+          }
+        ],
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700231",
+      "seq": 3,
+      "type": "lineup.set",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "team": "home",
+        "battingOrder": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001100",
+            "position": "2"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001101",
+            "position": "3"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001102",
+            "position": "4"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001103",
+            "position": "5"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "position": "6"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001105",
+            "position": "7"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001106",
+            "position": "8"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001107",
+            "position": "9"
+          },
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001108",
+            "position": "1"
+          }
+        ],
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700232",
+      "seq": 4,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 1,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700233",
+      "seq": 5,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700234",
+      "seq": 6,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 2,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700235",
+      "seq": 7,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700236",
+      "seq": 8,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 3,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700237",
+      "seq": 9,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700238",
+      "seq": 10,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 1,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700239",
+      "seq": 11,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 4,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700240",
+      "seq": 12,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700241",
+      "seq": 13,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 5,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700242",
+      "seq": 14,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700243",
+      "seq": 15,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 6,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700244",
+      "seq": 16,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700245",
+      "seq": 17,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 1,
+        "half": "bottom",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700246",
+      "seq": 18,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 7,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700247",
+      "seq": 19,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700248",
+      "seq": 20,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 8,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700249",
+      "seq": 21,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700250",
+      "seq": 22,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 9,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700251",
+      "seq": 23,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700252",
+      "seq": 24,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 2,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700253",
+      "seq": 25,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 10,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700254",
+      "seq": 26,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700255",
+      "seq": 27,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 11,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700256",
+      "seq": 28,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700257",
+      "seq": 29,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 12,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700258",
+      "seq": 30,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700259",
+      "seq": 31,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 2,
+        "half": "bottom",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700260",
+      "seq": 32,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 13,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700261",
+      "seq": 33,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700262",
+      "seq": 34,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 14,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700263",
+      "seq": 35,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700264",
+      "seq": 36,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 15,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700265",
+      "seq": 37,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700266",
+      "seq": 38,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 3,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700267",
+      "seq": 39,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 16,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700268",
+      "seq": 40,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700269",
+      "seq": 41,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 17,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700270",
+      "seq": 42,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700271",
+      "seq": 43,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 18,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700272",
+      "seq": 44,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700273",
+      "seq": 45,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 3,
+        "half": "bottom",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700274",
+      "seq": 46,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 19,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700275",
+      "seq": 47,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700276",
+      "seq": 48,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 20,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700277",
+      "seq": 49,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700278",
+      "seq": 50,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 21,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700279",
+      "seq": 51,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700280",
+      "seq": 52,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 4,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700281",
+      "seq": 53,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 22,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700282",
+      "seq": 54,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700283",
+      "seq": 55,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 23,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700284",
+      "seq": 56,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700285",
+      "seq": 57,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 24,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700286",
+      "seq": 58,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700287",
+      "seq": 59,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 4,
+        "half": "bottom",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700288",
+      "seq": 60,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 25,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700289",
+      "seq": 61,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700290",
+      "seq": 62,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 26,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700291",
+      "seq": 63,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700292",
+      "seq": 64,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 27,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700293",
+      "seq": 65,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700294",
+      "seq": 66,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 5,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700295",
+      "seq": 67,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 28,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700296",
+      "seq": 68,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700297",
+      "seq": 69,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 29,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700298",
+      "seq": 70,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700299",
+      "seq": 71,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 30,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700300",
+      "seq": 72,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700301",
+      "seq": 73,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 5,
+        "half": "bottom",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700302",
+      "seq": 74,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 31,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700303",
+      "seq": 75,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700304",
+      "seq": 76,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 32,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700305",
+      "seq": 77,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700306",
+      "seq": 78,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 33,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700307",
+      "seq": 79,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700308",
+      "seq": 80,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 6,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700309",
+      "seq": 81,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 34,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700310",
+      "seq": 82,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700311",
+      "seq": 83,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 35,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700312",
+      "seq": 84,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700313",
+      "seq": 85,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 36,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700314",
+      "seq": 86,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700315",
+      "seq": 87,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 6,
+        "half": "bottom",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700316",
+      "seq": 88,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 37,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700317",
+      "seq": 89,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700318",
+      "seq": 90,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 38,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700319",
+      "seq": 91,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700320",
+      "seq": 92,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 39,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700321",
+      "seq": 93,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700322",
+      "seq": 94,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 7,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700323",
+      "seq": 95,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 40,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700324",
+      "seq": 96,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700325",
+      "seq": 97,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 41,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700326",
+      "seq": 98,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700327",
+      "seq": 99,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 42,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700328",
+      "seq": 100,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700329",
+      "seq": 101,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 7,
+        "half": "bottom",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700330",
+      "seq": 102,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 43,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700331",
+      "seq": 103,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700332",
+      "seq": 104,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 44,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700333",
+      "seq": 105,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700334",
+      "seq": 106,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 45,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700335",
+      "seq": 107,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700336",
+      "seq": 108,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 8,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700337",
+      "seq": 109,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 46,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700338",
+      "seq": 110,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700339",
+      "seq": 111,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 47,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700340",
+      "seq": 112,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001101",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700341",
+      "seq": 113,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 48,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700342",
+      "seq": 114,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001102",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001005",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700343",
+      "seq": 115,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 8,
+        "half": "bottom",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700344",
+      "seq": 116,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 49,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700345",
+      "seq": 117,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001001",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700346",
+      "seq": 118,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 50,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700347",
+      "seq": 119,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001002",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700348",
+      "seq": 120,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 51,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700349",
+      "seq": 121,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001003",
+        "code": "6-3/G",
+        "fielders": [
+          {
+            "player": "0192f3d0-0000-7000-8000-000000001104",
+            "role": "putout"
+          }
+        ],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700350",
+      "seq": 122,
+      "type": "inning.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "inning": 9,
+        "half": "top",
+        "runsScored": 0,
+        "outs": 3
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700351",
+      "seq": 123,
+      "type": "pitch",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "pitchNo": 52,
+        "count": {
+          "balls": 0,
+          "strikes": 0
+        },
+        "call": "X",
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700352",
+      "seq": 124,
+      "type": "ball_in_play",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "batter": "0192f3d0-0000-7000-8000-000000001100",
+        "code": "HR/F",
+        "fielders": [],
+        "runsBattedIn": 0
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    },
+    {
+      "id": "0192f3d0-0000-7000-8000-000000700353",
+      "seq": 125,
+      "type": "game.end",
+      "actor": {
+        "id": "fixture-scorer",
+        "kind": "system"
+      },
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "source": "human",
+      "payload": {
+        "reason": "completed",
+        "finalScore": {
+          "home": 1,
+          "away": 0
+        }
+      },
+      "contract": "olb.event/1",
+      "occurredAt": "2026-11-24T05:00:00.000Z",
+      "recordedAt": "2026-11-24T05:00:00.000Z"
+    }
+  ],
+  "expected": {
+    "state": {
+      "status": "final",
+      "inning": 9,
+      "half": "bottom",
+      "outs": 0,
+      "count": {
+        "balls": 0,
+        "strikes": 0
+      },
+      "bases": {
+        "first": null,
+        "second": null,
+        "third": null
+      },
+      "score": {
+        "home": 1,
+        "away": 0
+      },
+      "battingTeam": "home",
+      "lastSeq": 125,
+      "lineups": {
+        "home": {
+          "battingOrder": [
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001100",
+              "position": "2"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001101",
+              "position": "3"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001102",
+              "position": "4"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001103",
+              "position": "5"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001104",
+              "position": "6"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001105",
+              "position": "7"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001106",
+              "position": "8"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001107",
+              "position": "9"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001108",
+              "position": "1"
+            }
+          ],
+          "pitcher": "0192f3d0-0000-7000-8000-000000001108"
+        },
+        "away": {
+          "battingOrder": [
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001001",
+              "position": "2"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001002",
+              "position": "3"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001003",
+              "position": "4"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001004",
+              "position": "5"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001005",
+              "position": "6"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001006",
+              "position": "7"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001007",
+              "position": "8"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001008",
+              "position": "9"
+            },
+            {
+              "player": "0192f3d0-0000-7000-8000-000000001009",
+              "position": "1"
+            }
+          ],
+          "pitcher": "0192f3d0-0000-7000-8000-000000001009"
+        }
+      },
+      "batter": "0192f3d0-0000-7000-8000-000000001107",
+      "pitcher": "0192f3d0-0000-7000-8000-000000001009",
+      "pitchCounts": {
+        "0192f3d0-0000-7000-8000-000000001108": 27,
+        "0192f3d0-0000-7000-8000-000000001009": 25
+      },
+      "rules": null,
+      "ignoredEvents": 0,
+      "plateAppearances": {
+        "home": 25,
+        "away": 27
+      },
+      "runsThisHalf": 1,
+      "linescore": {
+        "innings": [
+          {
+            "inning": 1,
+            "away": 0,
+            "home": 0
+          },
+          {
+            "inning": 2,
+            "away": 0,
+            "home": 0
+          },
+          {
+            "inning": 3,
+            "away": 0,
+            "home": 0
+          },
+          {
+            "inning": 4,
+            "away": 0,
+            "home": 0
+          },
+          {
+            "inning": 5,
+            "away": 0,
+            "home": 0
+          },
+          {
+            "inning": 6,
+            "away": 0,
+            "home": 0
+          },
+          {
+            "inning": 7,
+            "away": 0,
+            "home": 0
+          },
+          {
+            "inning": 8,
+            "away": 0,
+            "home": 0
+          },
+          {
+            "inning": 9,
+            "away": 0,
+            "home": 1
+          }
+        ],
+        "awayTotal": 0,
+        "homeTotal": 1,
+        "hasData": true
+      }
+    },
+    "linescore": {
+      "innings": [
+        {
+          "inning": 1,
+          "away": 0,
+          "home": 0
+        },
+        {
+          "inning": 2,
+          "away": 0,
+          "home": 0
+        },
+        {
+          "inning": 3,
+          "away": 0,
+          "home": 0
+        },
+        {
+          "inning": 4,
+          "away": 0,
+          "home": 0
+        },
+        {
+          "inning": 5,
+          "away": 0,
+          "home": 0
+        },
+        {
+          "inning": 6,
+          "away": 0,
+          "home": 0
+        },
+        {
+          "inning": 7,
+          "away": 0,
+          "home": 0
+        },
+        {
+          "inning": 8,
+          "away": 0,
+          "home": 0
+        },
+        {
+          "inning": 9,
+          "away": 0,
+          "home": 1
+        }
+      ],
+      "awayTotal": 0,
+      "homeTotal": 1,
+      "hasData": true
+    },
+    "boxScore": {
+      "gameId": "0192f3d0-0000-7000-8000-000000910060",
+      "status": "final",
+      "home": {
+        "runs": 1,
+        "hits": 1,
+        "errors": 0,
+        "linescore": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "batting": [
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001100",
+            "position": "2",
+            "pa": 9,
+            "ab": 9,
+            "r": 1,
+            "h": 1,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 1,
+            "rbi": 1,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0.111
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001101",
+            "position": "3",
+            "pa": 8,
+            "ab": 8,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001102",
+            "position": "4",
+            "pa": 8,
+            "ab": 8,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001103",
+            "position": "5",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001104",
+            "position": "6",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001105",
+            "position": "7",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001106",
+            "position": "8",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001107",
+            "position": "9",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001108",
+            "position": "1",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          }
+        ],
+        "pitching": [
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001108",
+            "pitches": 27,
+            "outs": 27,
+            "battersFaced": 27,
+            "h": 0,
+            "r": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0
+          }
+        ]
+      },
+      "away": {
+        "runs": 0,
+        "hits": 0,
+        "errors": 0,
+        "linescore": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "batting": [
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001001",
+            "position": "2",
+            "pa": 9,
+            "ab": 9,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001002",
+            "position": "3",
+            "pa": 9,
+            "ab": 9,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001003",
+            "position": "4",
+            "pa": 9,
+            "ab": 9,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001004",
+            "position": "5",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001005",
+            "position": "6",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001006",
+            "position": "7",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001007",
+            "position": "8",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001008",
+            "position": "9",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          },
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001009",
+            "position": "1",
+            "pa": 0,
+            "ab": 0,
+            "r": 0,
+            "h": 0,
+            "doubles": 0,
+            "triples": 0,
+            "hr": 0,
+            "rbi": 0,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0,
+            "avg": 0
+          }
+        ],
+        "pitching": [
+          {
+            "playerId": "0192f3d0-0000-7000-8000-000000001009",
+            "pitches": 25,
+            "outs": 24,
+            "battersFaced": 25,
+            "h": 1,
+            "r": 1,
+            "bb": 0,
+            "so": 0,
+            "hbp": 0
+          }
+        ]
+      },
+      "unofficial": true
+    },
+    "finish": {
+      "canComplete": true,
+      "canShorten": true,
+      "reasons": []
+    },
+    "rules": {
+      "innings": 9,
+      "mercy": false,
+      "inningLimit": null,
+      "dh": true,
+      "courtesyRunner": false,
+      "pitchLimit": null,
+      "extraInningsPlacedRunner": false,
+      "mercyRuns": 10,
+      "mercyAfterInning": 5,
+      "extraInnings": true,
+      "minimumInnings": 5,
+      "allowTies": false
+    },
+    "appliedEventIds": [
+      "0192f3d0-0000-7000-8000-000000700229",
+      "0192f3d0-0000-7000-8000-000000700230",
+      "0192f3d0-0000-7000-8000-000000700231",
+      "0192f3d0-0000-7000-8000-000000700232",
+      "0192f3d0-0000-7000-8000-000000700233",
+      "0192f3d0-0000-7000-8000-000000700234",
+      "0192f3d0-0000-7000-8000-000000700235",
+      "0192f3d0-0000-7000-8000-000000700236",
+      "0192f3d0-0000-7000-8000-000000700237",
+      "0192f3d0-0000-7000-8000-000000700238",
+      "0192f3d0-0000-7000-8000-000000700239",
+      "0192f3d0-0000-7000-8000-000000700240",
+      "0192f3d0-0000-7000-8000-000000700241",
+      "0192f3d0-0000-7000-8000-000000700242",
+      "0192f3d0-0000-7000-8000-000000700243",
+      "0192f3d0-0000-7000-8000-000000700244",
+      "0192f3d0-0000-7000-8000-000000700245",
+      "0192f3d0-0000-7000-8000-000000700246",
+      "0192f3d0-0000-7000-8000-000000700247",
+      "0192f3d0-0000-7000-8000-000000700248",
+      "0192f3d0-0000-7000-8000-000000700249",
+      "0192f3d0-0000-7000-8000-000000700250",
+      "0192f3d0-0000-7000-8000-000000700251",
+      "0192f3d0-0000-7000-8000-000000700252",
+      "0192f3d0-0000-7000-8000-000000700253",
+      "0192f3d0-0000-7000-8000-000000700254",
+      "0192f3d0-0000-7000-8000-000000700255",
+      "0192f3d0-0000-7000-8000-000000700256",
+      "0192f3d0-0000-7000-8000-000000700257",
+      "0192f3d0-0000-7000-8000-000000700258",
+      "0192f3d0-0000-7000-8000-000000700259",
+      "0192f3d0-0000-7000-8000-000000700260",
+      "0192f3d0-0000-7000-8000-000000700261",
+      "0192f3d0-0000-7000-8000-000000700262",
+      "0192f3d0-0000-7000-8000-000000700263",
+      "0192f3d0-0000-7000-8000-000000700264",
+      "0192f3d0-0000-7000-8000-000000700265",
+      "0192f3d0-0000-7000-8000-000000700266",
+      "0192f3d0-0000-7000-8000-000000700267",
+      "0192f3d0-0000-7000-8000-000000700268",
+      "0192f3d0-0000-7000-8000-000000700269",
+      "0192f3d0-0000-7000-8000-000000700270",
+      "0192f3d0-0000-7000-8000-000000700271",
+      "0192f3d0-0000-7000-8000-000000700272",
+      "0192f3d0-0000-7000-8000-000000700273",
+      "0192f3d0-0000-7000-8000-000000700274",
+      "0192f3d0-0000-7000-8000-000000700275",
+      "0192f3d0-0000-7000-8000-000000700276",
+      "0192f3d0-0000-7000-8000-000000700277",
+      "0192f3d0-0000-7000-8000-000000700278",
+      "0192f3d0-0000-7000-8000-000000700279",
+      "0192f3d0-0000-7000-8000-000000700280",
+      "0192f3d0-0000-7000-8000-000000700281",
+      "0192f3d0-0000-7000-8000-000000700282",
+      "0192f3d0-0000-7000-8000-000000700283",
+      "0192f3d0-0000-7000-8000-000000700284",
+      "0192f3d0-0000-7000-8000-000000700285",
+      "0192f3d0-0000-7000-8000-000000700286",
+      "0192f3d0-0000-7000-8000-000000700287",
+      "0192f3d0-0000-7000-8000-000000700288",
+      "0192f3d0-0000-7000-8000-000000700289",
+      "0192f3d0-0000-7000-8000-000000700290",
+      "0192f3d0-0000-7000-8000-000000700291",
+      "0192f3d0-0000-7000-8000-000000700292",
+      "0192f3d0-0000-7000-8000-000000700293",
+      "0192f3d0-0000-7000-8000-000000700294",
+      "0192f3d0-0000-7000-8000-000000700295",
+      "0192f3d0-0000-7000-8000-000000700296",
+      "0192f3d0-0000-7000-8000-000000700297",
+      "0192f3d0-0000-7000-8000-000000700298",
+      "0192f3d0-0000-7000-8000-000000700299",
+      "0192f3d0-0000-7000-8000-000000700300",
+      "0192f3d0-0000-7000-8000-000000700301",
+      "0192f3d0-0000-7000-8000-000000700302",
+      "0192f3d0-0000-7000-8000-000000700303",
+      "0192f3d0-0000-7000-8000-000000700304",
+      "0192f3d0-0000-7000-8000-000000700305",
+      "0192f3d0-0000-7000-8000-000000700306",
+      "0192f3d0-0000-7000-8000-000000700307",
+      "0192f3d0-0000-7000-8000-000000700308",
+      "0192f3d0-0000-7000-8000-000000700309",
+      "0192f3d0-0000-7000-8000-000000700310",
+      "0192f3d0-0000-7000-8000-000000700311",
+      "0192f3d0-0000-7000-8000-000000700312",
+      "0192f3d0-0000-7000-8000-000000700313",
+      "0192f3d0-0000-7000-8000-000000700314",
+      "0192f3d0-0000-7000-8000-000000700315",
+      "0192f3d0-0000-7000-8000-000000700316",
+      "0192f3d0-0000-7000-8000-000000700317",
+      "0192f3d0-0000-7000-8000-000000700318",
+      "0192f3d0-0000-7000-8000-000000700319",
+      "0192f3d0-0000-7000-8000-000000700320",
+      "0192f3d0-0000-7000-8000-000000700321",
+      "0192f3d0-0000-7000-8000-000000700322",
+      "0192f3d0-0000-7000-8000-000000700323",
+      "0192f3d0-0000-7000-8000-000000700324",
+      "0192f3d0-0000-7000-8000-000000700325",
+      "0192f3d0-0000-7000-8000-000000700326",
+      "0192f3d0-0000-7000-8000-000000700327",
+      "0192f3d0-0000-7000-8000-000000700328",
+      "0192f3d0-0000-7000-8000-000000700329",
+      "0192f3d0-0000-7000-8000-000000700330",
+      "0192f3d0-0000-7000-8000-000000700331",
+      "0192f3d0-0000-7000-8000-000000700332",
+      "0192f3d0-0000-7000-8000-000000700333",
+      "0192f3d0-0000-7000-8000-000000700334",
+      "0192f3d0-0000-7000-8000-000000700335",
+      "0192f3d0-0000-7000-8000-000000700336",
+      "0192f3d0-0000-7000-8000-000000700337",
+      "0192f3d0-0000-7000-8000-000000700338",
+      "0192f3d0-0000-7000-8000-000000700339",
+      "0192f3d0-0000-7000-8000-000000700340",
+      "0192f3d0-0000-7000-8000-000000700341",
+      "0192f3d0-0000-7000-8000-000000700342",
+      "0192f3d0-0000-7000-8000-000000700343",
+      "0192f3d0-0000-7000-8000-000000700344",
+      "0192f3d0-0000-7000-8000-000000700345",
+      "0192f3d0-0000-7000-8000-000000700346",
+      "0192f3d0-0000-7000-8000-000000700347",
+      "0192f3d0-0000-7000-8000-000000700348",
+      "0192f3d0-0000-7000-8000-000000700349",
+      "0192f3d0-0000-7000-8000-000000700350",
+      "0192f3d0-0000-7000-8000-000000700351",
+      "0192f3d0-0000-7000-8000-000000700352",
+      "0192f3d0-0000-7000-8000-000000700353"
+    ]
+  },
+  "checks": [
+    {
+      "path": "state.status",
+      "equals": "final"
+    },
+    {
+      "path": "state.score.home",
+      "equals": 1
+    },
+    {
+      "path": "finish.canComplete",
+      "equals": true
+    },
+    {
+      "path": "finish.canShorten",
+      "equals": true
+    }
+  ]
+}
