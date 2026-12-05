@@ -66,7 +66,10 @@ exports the resulting paths per event type, relative to the event:
 `payload.text`, `payload.tags`, `payload.umpires[].name`, `actor.id`. Use it to
 redact an event before it crosses into a public projection; the fold never
 reads these fields. Unknown payload fields and `actor.id` become redactable
-once a consumer uses this list instead of a hand-maintained one.
+once a consumer uses this list instead of a hand-maintained one. `x-olb-private`
+is an annotation, not a validation keyword: an Ajv instance built outside this
+package must register it with `ajv.addKeyword({ keyword: "x-olb-private", schemaType: "boolean" })`
+or use the validators exported here.
 
 Three properties are deliberate and worth knowing before you use it:
 
@@ -199,14 +202,21 @@ if (isRealtimeMessage(message) && message.type === "snapshot") {
 
 Types are plain `.d.ts` files, so they work in any TypeScript project without a runtime dependency. The validators use Ajv 2020-12 and run in Node, browsers and Workers.
 
+`parseEvent` narrows to the known union and throws `UnknownEventTypeError`
+(with the event on `.event`) when a valid event has a type this version does not
+define. Use `parseAnyEvent(incoming)` to read a log written by a newer minor;
+it returns `Event | UnknownEvent`, and the opaque branch keeps the payload.
+
 ## Python
 
 ```python
-from olb_contract import parse_event, validate
+from olb_contract import parse_any_event, parse_event, validate
 
-validate(document, "event")        # raises jsonschema.ValidationError
-event = parse_event(document)      # returns a Pydantic model
+validate(document, "event")          # raises jsonschema.ValidationError
+event = parse_event(document)        # returns a known Pydantic model
 print(event.type, event.seq)
+
+any_event = parse_any_event(document)  # known or UnknownEvent
 
 from olb_contract.event import PitchEvent
 

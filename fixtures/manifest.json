@@ -1,5 +1,5 @@
 {
-  "comment": "Every fixture is validated in CI. `valid` must match; `invalid` must be rejected; `forward` must match, proving that unknown fields from a newer producer are accepted (whitepaper 5.8, rule 4).",
+  "comment": "Every fixture is validated in CI. `valid` must match; `invalid` must be rejected; `forward` must match, proving that unknown fields and unknown event types from a newer producer are accepted (whitepaper 5.8, rule 4).",
   "valid": [
     { "file": "event-game-start.json", "schema": "event" },
     { "file": "event-lineup-set.json", "schema": "event" },
