@@ -168,8 +168,8 @@ The API emits Server-Sent Events (`text/event-stream`), one JSON object per
 `seq` and `lastSeq` both carry the folded `state.lastSeq`; `state.lastSeq`
 equals the frame's `lastSeq`. Clients must ignore any frame whose `type` or
 fields they do not recognise, without closing the stream or clearing the
-board. There are no client-to-server frames; a reconnect is a new request with
-`Last-Event-ID` or `fromSeq`.
+board. There are no client-to-server frames: a reconnect is a new request and
+the server starts it with a fresh `snapshot`.
 
 ## Install
 

@@ -4,7 +4,7 @@
  *  */
 
 /**
- * One server-to-client frame of the live game stream, sent as Server-Sent Events (text/event-stream). Each `data:` line carries exactly one JSON object that matches this schema; SSE comments and retry hints are transport details, not frames. The server sends one `snapshot` on connect, a `state` frame after every append that advances `lastSeq`, and periodic `heartbeat` frames. Clients must ignore a frame whose `type` or fields they do not recognise, without closing the stream or clearing the board. A client that receives two state-bearing frames applies the one with the higher `lastSeq` and ignores the older one. There are no client-to-server frames: resume is a new request whose `Last-Event-ID` (or `fromSeq` query parameter) the server resolves.
+ * One server-to-client frame of the live game stream, sent as Server-Sent Events (text/event-stream). Each `data:` line carries exactly one JSON object that matches this schema; SSE comments and retry hints are transport details, not frames. The server sends one `snapshot` on connect, a `state` frame after every append that advances `lastSeq`, and periodic `heartbeat` frames. Clients must ignore a frame whose `type` or fields they do not recognise, without closing the stream or clearing the board. A client that receives two state-bearing frames applies the one with the higher `lastSeq` and ignores the older one. There are no client-to-server frames: a reconnect is a new request and the server starts it with a fresh `snapshot`.
  */
 export type RealtimeMessage = SnapshotMessage | StateMessage | HeartbeatMessage;
 /**
