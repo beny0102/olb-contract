@@ -397,6 +397,10 @@ If your scorer, tracker or viewer passes the same fixtures, it is compatible wit
 | `olb-vision` | Scaffold, README only; no calibrated pitch tracking yet |
 | `olb-sim` | Scaffold, README only; no simulator yet |
 
+## Contributing
+
+Commits need a DCO sign-off: use `git commit -s`; CI checks it.
+
 ## License
 
 [Apache-2.0](LICENSE). DCO sign-off, no CLA.
