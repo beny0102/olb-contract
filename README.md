@@ -2,7 +2,7 @@
 
 **The wire contract for [Open League Baseball](https://github.com/beny0102/olb).**
 
-Every component of the platform — scorekeeper app, league API, vision worker, simulator, viewer — speaks this schema and nothing else. It is the only compatibility surface in the project, which is why it is versioned, published and tested on its own.
+The league API, the web viewer and the in-app scorer speak this schema and nothing else. It is the only compatibility surface in the project, which is why it is versioned, tagged and tested on its own.
 
 > Status: `0.4.0`, alpha. The shapes are stable enough to build against; field-level details may still change before `1.0.0`.
 
@@ -252,12 +252,20 @@ web app. A second implementation would recreate the divergence this phase
 removes, so a future Python consumer should call the API or port these
 fixtures with identical semantics.
 
-## Install
+## Distribution
 
-```bash
-npm install @olb/contract      # TypeScript types + Ajv validators
-pip install olb-contract       # Pydantic models + JSON Schema validation
-```
+The package is **not published to npm or PyPI**. Consumers use a local
+`file:../olb-contract` dependency and keep a sibling checkout of this repository
+at an annotated git tag:
+
+- `olb-api` and `olb-web` both declare `"@olb/contract": "file:../olb-contract"`;
+- their CI checks out `beny0102/olb-contract` with `ref: v0.4.0` next to the
+  consumer before `npm install`;
+- local development uses the same sibling layout.
+
+The current release is `v0.4.0` (schema `olb.event/1`, shared domain at
+`@olb/contract/domain`). Publishing to a registry is future work; the import
+paths below assume the sibling checkout or its built `dist/`.
 
 ## TypeScript
 
@@ -286,6 +294,12 @@ it returns `Event | UnknownEvent`, and the opaque branch keeps the payload.
 
 ## Python
 
+The Python models are generated from the same schemas and covered by the
+conformance suite, but they have **no consumer yet**: `olb-sim` and `olb-vision`
+are README-only scaffolds, and the API and web app use the TypeScript package.
+The examples below run against `generated/python/` or a locally built wheel, not
+a registry install.
+
 ```python
 from olb_contract import parse_any_event, parse_event, validate
 
@@ -301,7 +315,8 @@ if isinstance(event, PitchEvent):
     print(event.payload.call.value)
 ```
 
-The wheel ships its own copy of the bundled schemas, so validation works offline and without the repository.
+A locally built wheel ships its own copy of the bundled schemas, so validation
+works offline and without the repository.
 
 ## Coordinates and units
 
@@ -327,7 +342,10 @@ generated/python/**/*.py      Pydantic models
 dist/domain/**                shared baseball domain (ESM + declarations)
 ```
 
-Generated output is **committed**. CI rebuilds it and fails on any diff, so the published types cannot drift from the schemas. See [ADR 0002](https://github.com/beny0102/olb/blob/main/docs/adr/0002-repository-topology.md) for why this repository exists separately.
+Generated output is **committed**. CI rebuilds it and fails on any diff, so the
+generated types cannot drift from the schemas. See
+[ADR 0002](https://github.com/beny0102/olb/blob/main/docs/adr/0002-repository-topology.md)
+for why this repository exists separately.
 
 ### Building
 
@@ -373,11 +391,11 @@ If your scorer, tracker or viewer passes the same fixtures, it is compatible wit
 | Repository | Role |
 | --- | --- |
 | [`olb`](https://github.com/beny0102/olb) | Whitepaper, ADRs, compose profiles, acceptance suite |
-| `olb-api` | League ERP, state machine, realtime gateway |
-| `olb-web` | Public viewer |
-| `olb-scorer` | Scorekeeper PWA |
-| `olb-vision` | Calibration and pitch tracking |
-| `olb-sim` | Synthetic games with ground truth |
+| `olb-api` | League API and event log; consumes the TypeScript types, validators and `@olb/contract/domain` |
+| `olb-web` | Public viewer, admin console and the in-app scorer at `/score`; consumes the same package |
+| `olb-scorer` | Retired standalone scorer (tag `v0.1.0-legacy`), kept only for legacy draft export |
+| `olb-vision` | Scaffold, README only; no calibrated pitch tracking yet |
+| `olb-sim` | Scaffold, README only; no simulator yet |
 
 ## License
 
